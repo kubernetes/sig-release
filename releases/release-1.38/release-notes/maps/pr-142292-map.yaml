@@ -1,12 +1,50 @@
 pr: 142292
-pr_body: ""
+pr_body: |
+  #### What type of PR is this?
+
+  /kind bug
+  /sig node
+  /sig storage
+
+  #### What this PR does / why we need it:
+
+  In `v1.PodVolumeHealth`, the `healthConditions` list is defined as:
+  ```go
+  // +listType=map
+  // +listMapKey=status
+  // +listMapKey=reason
+  // +k8s:maxItems=16
+  ```
+  Declarative validation in `pkg/apis/core/v1/zz_generated.validations.go` requires each condition to have a unique `(status, reason)` pair and caps the total items at 16.
+
+  When a CSI driver reports volume health statuses containing duplicate `(status, reason)` entries or more than 16 conditions:
+  1. `mapVolumeHealthConditions` in `pkg/volume/csi/csi_client.go` did not deduplicate or cap the entries.
+  2. When `syncPod` attempts to patch the pod status on the API server, the patch fails with validation error `422 Unprocessable Entity` (`duplicate value: {"status": ..., "reason": ...}`).
+  3. Because the status patch fails with an error, `syncPod` aborts before evaluating `m.canBeDeleted(pod, status)`, causing the pod to be stuck in terminating/deleting state and Kubelet to enter an infinite patch retry loop.
+
+  This PR fixes this issue by:
+  1. Deduplicating conditions by composite key `(Status, Reason)` (preserving the first occurrence) and capping at `maxVolumeHealthConditions = 16` in CSI client mapping (`mapVolumeHealthConditions`), where volume health conditions from CSI drivers are initially populated.
+  2. Normalizing `LastTransitionTime` in Kubelet `normalizeStatus` behind the `CSIVolumeHealth` feature gate.
+  3. Adding comprehensive unit tests in `pkg/volume/csi` and `pkg/kubelet/status`.
+
+  #### Which issue(s) this PR is related to:
+
+  Fixes #142280
+
+  #### Special notes for your reviewer:
+
+  #### Does this PR introduce a user-facing change?
+
+  ```release-note
+  Fixed a bug where duplicate (status, reason) volume health conditions reported by a CSI driver caused Kubelet pod status patching to fail with a 422 validation error, blocking pod deletion.
+  ```
+
+  #### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:
+
+  #### AI usage disclosure:
+  YES: An AI coding assistant was used to investigate root causes, implement condition deduplication and capping, and author unit tests. All changes were tested and verified against the codebase.
 releasenote:
-  text: |-
-    Fixed a bug where duplicate (status, reason) volume health conditions, or more than 16 conditions, reported by a CSI driver caused kubelet pod status patching to fail with a 422 validation error, blocking pod deletion. kubelet now keeps only the first condition for each (status, reason) pair, up to 16 conditions.
-  sigs:
-  - node
-  - storage
-  kinds:
-  - bug
-  areas:
-  - kubelet
+  text: Fixed a bug where duplicate (status, reason) volume health conditions, or
+    more than 16 conditions, reported by a CSI driver caused kubelet pod status patching
+    to fail with a 422 validation error, blocking pod deletion. kubelet now keeps
+    only the first condition for each (status, reason) pair, up to 16 conditions.
