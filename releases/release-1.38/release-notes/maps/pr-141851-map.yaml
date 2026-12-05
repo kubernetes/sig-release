@@ -1,6 +1,13 @@
----
 pr: 141851
-pr_body: ''
+pr_body: ""
 releasenote:
-  text: Raw test runner execution logs accidentally pasted in the release note.
+  text: |-
+    Raw test runner execution logs accidentally pasted in the release note.
   do_not_publish: true
+  sigs:
+  - scheduling
+  - testing
+  kinds:
+  - cleanup
+  areas:
+  - test

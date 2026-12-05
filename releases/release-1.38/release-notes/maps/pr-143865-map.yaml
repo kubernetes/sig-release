@@ -1,14 +1,10 @@
 pr: 143865
-pr_body: "/sig auth\n/kind feature\n/cc @ahmedtd @stlaz \n\nLocking the PodCertificateRequest
-  feature, GA in 1.37, to true in 1.38\n\n```release-note\nThe PodCertificateRequest
-  feature gate is unconditionally enabled in 1.38\n```"
+pr_body: ""
 releasenote:
-  action_required: false
-  author: liggitt
+  text: |-
+    The `PodCertificateRequest` feature gate is unconditionally enabled.
   do_not_publish: false
-  feature: true
-  kinds:
-  - feature
   sigs:
   - auth
-  text: The `PodCertificateRequest` feature gate is unconditionally enabled.
+  kinds:
+  - feature

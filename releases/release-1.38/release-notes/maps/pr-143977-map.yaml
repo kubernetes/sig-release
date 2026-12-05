@@ -1,22 +1,10 @@
 pr: 143977
-pr_body: "#### What type of PR is this?\n\n/kind cleanup\n\n#### What this PR does
-  / why we need it:\n\nSorting slices differently when binding conditions are supported
-  causes some (small) overhead. We should only do that when enabled.\n\n#### Which
-  issue(s) this PR is related to:\n\nN/A\n\n#### Special notes for your reviewer:\n\nContinuation
-  of https://github.com/kubernetes/kubernetes/pull/143828#discussion_r4499054024.\n\n/assign
-  @ttsuuubasa \n/cc @troychiu \n\n#### Does this PR introduce a user-facing change?\n```release-note\nDRA:
-  when the binding conditions feature is disabled, sorting ResourceSlices differently
-  based on whether they contain binding conditions is now skipped properly.\n```\n\n####
-  AI usage disclosure:\n\nNO"
+pr_body: ""
 releasenote:
-  action_required: false
-  author: pohly
+  text: |-
+    DRA: The scheduler no longer does extra ResourceSlice sorting for binding conditions when the binding conditions feature is disabled, which slightly reduces overhead.
   do_not_publish: false
-  feature: false
-  kinds:
-  - cleanup
   sigs:
   - node
-  text: 'DRA: The scheduler no longer does extra ResourceSlice sorting for binding
-    conditions when the binding conditions feature is disabled, which slightly reduces
-    overhead.'
+  kinds:
+  - cleanup

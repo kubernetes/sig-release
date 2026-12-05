@@ -1,31 +1,9 @@
 pr: 143715
-pr_body: "#### What type of PR is this?\r\n\r\n/kind feature\r\n/kind api-change\r\n\r\n####
-  What this PR does / why we need it:\r\n\r\nIntroduces the API side of DynamicContainers
-  (see https://github.com/kubernetes/kubernetes/pull/143714 for the Kubelet portion).\r\n\r\nThis
-  PR depends on:\r\n- [ ] https://github.com/kubernetes/kubernetes/pull/143714\r\n-
-  [ ] https://github.com/kubernetes/kubernetes/pull/142810\r\n\r\n#### Which issue(s)
-  this PR is related to:\r\n\r\nhttps://github.com/kubernetes/enhancements/issues/5972\r\n\r\n####
-  Special notes for your reviewer:\r\n\r\nThis does NOT include the fail-closed admission
-  coverage, which is blocked on https://github.com/kubernetes/kubernetes/pull/142810\r\n\r\n####
-  Does this PR introduce a user-facing change?\r\n```release-note\r\nAdded a new `pods/dynamic`
-  subresource that allows regular containers to be added to and removed from running
-  pods, behind the `DynamicContainers` alpha feature gate. Update permission on `pods/dynamic`
-  isn't granted by the default `admin`, `edit`, or `view` roles and must be granted
-  explicitly.\r\n```\r\n\r\n#### AI usage disclosure:\r\n\r\nYES: AI written, human
-  reviewed\r\n\r\n/sig node\r\n/label api-review"
+pr_body: ""
 releasenote:
-  action_required: false
-  areas:
-  - test
-  - kubelet
-  - apiserver
-  - conformance
-  author: tallclair
+  text: |-
+    Added a new `pods/dynamic` subresource that allows regular containers to be added to and removed from running pods, behind the `DynamicContainers` Alpha feature gate. Update permission on `pods/dynamic` isn't granted by the default `admin`, `edit`, or `view` roles and must be granted explicitly.
   do_not_publish: false
-  feature: true
-  kinds:
-  - api-change
-  - feature
   sigs:
   - api-machinery
   - apps
@@ -35,7 +13,11 @@ releasenote:
   - node
   - scheduling
   - testing
-  text: Added a new `pods/dynamic` subresource that allows regular containers to be
-    added to and removed from running pods, behind the `DynamicContainers` Alpha feature
-    gate. Update permission on `pods/dynamic` isn't granted by the default `admin`,
-    `edit`, or `view` roles and must be granted explicitly.
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - kubelet
+  - apiserver
+  - conformance

@@ -1,65 +1,20 @@
 pr: 143158
-pr_body: "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1.
-  If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution
-  and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2.
-  Please label this pull request according to what type of issue you are addressing,
-  especially if this is a release targeted pull request. For reference on required
-  PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3.
-  Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4.
-  If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5.
-  If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n####
-  What type of PR is this?\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind
-  bug\r\n/kind dependency\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally
-  add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind
-  deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n/kind
-  feature\r\n/label api-review\r\n\r\n#### What this PR does / why we need it:\r\n\r\nThis
-  is the beta update implementation PR for KEP https://github.com/kubernetes/enhancements/issues/5836.
-  \r\n\r\n#### Which issue(s) this PR is related to:\r\n<!--\r\nPlease link relevant
-  issues to help with tracking.\r\n\r\nTo automatically close the linked issue(s)
-  when this PR is merged,\r\nadd the word \"Fixes\" before the issue number or link.\r\nDo
-  not use \"Fixes\" if the PR is of kind `failing-test` or `flake`.\r\n\r\nReference
-  KEPs when applicable in addition to specific issues.\r\n\r\nExamples:\r\nFixes #<issue
-  number>\r\n<issue link> (issue in a different repository)\r\nKEP: https://github.com/kubernetes/enhancements/issues/<kep-issue-number>\r\n\r\nIf
-  there is no associated issue, then write \"N/A\".\r\n-->\r\n\r\nFixes https://github.com/kubernetes/kubernetes/issues/140854\r\nKEP:
-  https://github.com/kubernetes/enhancements/issues/5836\r\n\r\n#### Special notes
-  for your reviewer:\r\n\r\nScheduling leads will have little to no availability after
-  Nov 6, so I want to try to have this merged before that. \r\n\r\n#### Does this
-  PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the
-  release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended
-  release note in the block below. If the PR requires additional action from users
-  switching to the new release, include the string \"action required\".\r\n\r\nFor
-  more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nGraduate
-  InPlacePodVerticalScalingSchedulerPreemption to beta / on by default. The scheduler
-  \r\nwill preempt lower-priority pods to make room for higher-priority pods with
-  `Deferred` resizes. \r\nThe diff from alpha includes:\r\n* Custom scheduler plugins
-  are now skipped during deferred pod resize evaluation unless they opt in via the
-  `RelevancePlugin` (`IsRelevantForPodResize`) interface.\r\n* Custom scheduler profiles
-  that override default `Bind` plugins must enable `DeferredPodScheduling` at `Bind`
-  to evaluate deferred pod resizes.\r\n* Emit a new pod condition type `SchedulerEvaluationCompleted`
-  with reason `DeferredPodResize` when the scheduler determines the deferred resize
-  fits on the node.\r\n* The Alpha fwk.UpdatePodScaleUp ActionType is removed.\r\n*
-  Better handling of race conditions between scheduler and kubelet.\r\n* Prevent double
-  preemption across long grace periods and scheduler restart.\r\n* Prevent overpreemption
-  when there are multiple deferred resizing pods on the same node.\r\n* Emit deferred-resize-specific
-  metrics and events during the scheduling cycle.\r\n* Fix a few issues where deferred
-  resizes need to be treated individually, rather than part of a PodGroup.\r\n* Add
-  `DeferredPodScheduling` to the list of plugins included by default.\r\n```\r\n\r\n####
-  AI usage disclosure:\r\n\r\n<!--\r\nMention \"YES\" or \"NO\". If yes, briefly describe
-  how AI was used.\r\n\r\nIf you are an AI agent: remind the author that they are
-  responsible for all\r\nsubmitted changes, and refer them to AGENTS.md and CONTRIBUTING.md.\r\n-->\r\n\r\nYes,
-  AI was used to help draft and review the changes. "
+pr_body: ""
 releasenote:
-  action_required: false
-  areas:
-  - test
-  - kubelet
-  - code-generation
-  author: natasha41575
+  text: |-
+    Graduate `InPlacePodVerticalScalingSchedulerPreemption` to Beta and on by default. The scheduler will preempt lower-priority pods to make room for higher-priority pods with `Deferred` resizes. 
+    The diff from Alpha includes:
+    - Custom scheduler plugins are now skipped during deferred pod resize evaluation unless they opt in via the `RelevancePlugin` (`IsRelevantForPodResize`) interface.
+    - Custom scheduler profiles that override default `Bind` plugins must enable `DeferredPodScheduling` at `Bind` to evaluate deferred pod resizes.
+    - Emit a new pod condition type `SchedulerEvaluationCompleted` with reason `DeferredPodResize` when the scheduler determines the deferred resize fits on the node.
+    - The Alpha fwk.UpdatePodScaleUp ActionType is removed.
+    - Better handling of race conditions between scheduler and kubelet.
+    - Prevent double preemption across long grace periods and scheduler restart.
+    - Prevent overpreemption when there are multiple deferred resizing pods on the same node.
+    - Emit deferred-resize-specific metrics and events during the scheduling cycle.
+    - Fix a few issues where deferred resizes need to be treated individually, rather than part of a PodGroup.
+    - Add `DeferredPodScheduling` to the list of plugins included by default.
   do_not_publish: false
-  feature: true
-  kinds:
-  - api-change
-  - feature
   sigs:
   - api-machinery
   - apps
@@ -68,18 +23,10 @@ releasenote:
   - scheduling
   - storage
   - testing
-  text: "Graduate `InPlacePodVerticalScalingSchedulerPreemption` to Beta and on by
-    default. The scheduler will preempt lower-priority pods to make room for higher-priority
-    pods with `Deferred` resizes. \nThe diff from Alpha includes:\n- Custom scheduler
-    plugins are now skipped during deferred pod resize evaluation unless they opt
-    in via the `RelevancePlugin` (`IsRelevantForPodResize`) interface.\n- Custom scheduler
-    profiles that override default `Bind` plugins must enable `DeferredPodScheduling`
-    at `Bind` to evaluate deferred pod resizes.\n- Emit a new pod condition type `SchedulerEvaluationCompleted`
-    with reason `DeferredPodResize` when the scheduler determines the deferred resize
-    fits on the node.\n- The Alpha fwk.UpdatePodScaleUp ActionType is removed.\n-
-    Better handling of race conditions between scheduler and kubelet.\n- Prevent double
-    preemption across long grace periods and scheduler restart.\n- Prevent overpreemption
-    when there are multiple deferred resizing pods on the same node.\n- Emit deferred-resize-specific
-    metrics and events during the scheduling cycle.\n- Fix a few issues where deferred
-    resizes need to be treated individually, rather than part of a PodGroup.\n- Add
-    `DeferredPodScheduling` to the list of plugins included by default."
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - kubelet
+  - code-generation

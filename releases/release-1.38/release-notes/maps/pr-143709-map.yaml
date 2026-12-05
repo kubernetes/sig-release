@@ -1,37 +1,12 @@
 pr: 143709
-pr_body: "#### What type of PR is this?\r\n\r\n/kind feature\r\n/kind api-change\r\n\r\n####
-  What this PR does / why we need it:\r\n\r\nImplements Alpha support for **KEP-6395:
-  Dynamic Node-Local Ephemeral Volumes** behind the `DynamicNodeLocalEphemeralVolumes`
-  feature gate.\r\n\r\nThis PR has the following dependencies:\r\n- [x] https://github.com/kubernetes/kubernetes/pull/143474\r\n-
-  [x] https://github.com/kubernetes/kubernetes/pull/141807\r\n- [x] https://github.com/kubernetes/kubernetes/pull/143715\r\n\r\n####
-  Which issue(s) this PR is related to:\r\n\r\nKEP: https://github.com/kubernetes/enhancements/issues/6395\r\n\r\n####
-  Special notes for your reviewer:\r\n\r\nNote that we decided to remove the mutable
-  mounts portion of this PR, deferring that to the next cycle.\r\n\r\n#### Does this
-  PR introduce a user-facing change?\r\n\r\n```release-note\r\nAdded alpha support
-  for dynamically adding and removing node-local ephemeral volumes.\r\n* The following
-  volume types are supported: `emptyDir`, `configMap`, `secret`, `projected`, `image`.\r\n*
-  You may add and remove these volume types under the `/dynamic`subresource behind
-  the `DynamicNodeLocalEphemeralVolumes` feature gate.\r\n* To use newly added volumes,
-  you must use the `DynamicContainers` feature to add a container referencing the
-  new volume. In this first alpha, dynamically adjusting `volumeMounts` of a preexisting
-  container is not yet allowed.\r\n```\r\n\r\n#### AI usage disclosure:\r\n\r\nYES
-  — An AI coding assistant was used to help draft implementation code, unit/integration/node
-  E2E tests, and structure the commit series. All changes were reviewed and verified
-  by the author."
+pr_body: ""
 releasenote:
-  action_required: false
-  areas:
-  - test
-  - kubelet
-  - apiserver
-  - conformance
-  - code-generation
-  author: natasha41575
+  text: |-
+    Add Alpha support for dynamically adding and removing node-local ephemeral volumes.
+    - Supported volume types are `emptyDir`, `configMap`, `secret`, `projected` and `image`.
+    - Add and remove these volumes through the `/dynamic` subresource, behind the `DynamicNodeLocalEphemeralVolumes` feature gate.
+    - To use a newly added volume, add a container that references it with the `DynamicContainers` feature. In this Alpha release, you cannot change `volumeMounts` of a preexisting container.
   do_not_publish: false
-  feature: true
-  kinds:
-  - api-change
-  - feature
   sigs:
   - api-machinery
   - apps
@@ -42,8 +17,12 @@ releasenote:
   - scheduling
   - storage
   - testing
-  text: |-
-    Add Alpha support for dynamically adding and removing node-local ephemeral volumes.
-    - Supported volume types are `emptyDir`, `configMap`, `secret`, `projected` and `image`.
-    - Add and remove these volumes through the `/dynamic` subresource, behind the `DynamicNodeLocalEphemeralVolumes` feature gate.
-    - To use a newly added volume, add a container that references it with the `DynamicContainers` feature. In this Alpha release, you cannot change `volumeMounts` of a preexisting container.
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - kubelet
+  - apiserver
+  - conformance
+  - code-generation

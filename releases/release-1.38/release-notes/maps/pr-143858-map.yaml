@@ -1,66 +1,11 @@
 pr: 143858
-pr_body: "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1.
-  If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution
-  and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2.
-  Please label this pull request according to what type of issue you are addressing,
-  especially if this is a release targeted pull request. For reference on required
-  PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3.
-  Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4.
-  If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5.
-  If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n####
-  What type of PR is this?\r\n\r\n/kind bug\r\n\r\n<!--\r\nAdd one of the following
-  kinds:\r\n/kind bug\r\n/kind dependency\r\n/kind cleanup\r\n/kind documentation\r\n/kind
-  feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind
-  api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n####
-  What this PR does / why we need it:\r\n Supersedes #141248 (rebased onto `master`
-  with review feedback from #141248 addressed, preserving original commits from @dwin-gharibi).\r\n\r\nLimitRanger
-  kept a private isSupportedPodLevelResource listing only cpu and memory, while the\r\ncanonical
-  resourcehelper.IsSupportedPodLevelResource also matches the hugepages- prefix.\r\nBecause
-  of the drift, podRequests/podLimits skipped the pod-level override for hugepages
-  and\r\nfell back to the aggregated container values.\r\n\r\nValidation permits the
-  pod-level value to exceed the container aggregate (it only rejects the\r\nreverse),
-  so a Pod could declare pod-level hugepages-2Mi: 8Gi with containers totalling 2Gi\r\nand
-  be evaluated against 2Gi. A LimitRange of type Pod with max hugepages-2Mi: 4Gi\r\nadmitted
-  that Pod, while the identical value written at container level was correctly rejected.\r\n\r\nThis
-  replaces the local copy with a call to the canonical helper. The comment justifying
-  the\r\nduplication (\"avoid conversion of v1.Pod to api.Pod\") does not apply here
-  - the function takes\r\nonly a resource name - so delegating removes the drift permanently
-  instead of re-syncing a copy\r\nthat can drift again.\r\n\r\n#### Which issue(s)
-  this PR is related to:\r\n\r\nFixes #141247 \r\n<!--\r\nPlease link relevant issues
-  to help with tracking.\r\n\r\nTo automatically close the linked issue(s) when this
-  PR is merged,\r\nadd the word \"Fixes\" before the issue number or link.\r\nDo not
-  use \"Fixes\" if the PR is of kind `failing-test` or `flake`.\r\n\r\nReference KEPs
-  when applicable in addition to specific issues.\r\n\r\nExamples:\r\nFixes #<issue
-  number>\r\n<issue link> (issue in a different repository)\r\nKEP: https://github.com/kubernetes/enhancements/issues/<kep-issue-number>\r\n\r\nIf
-  there is no associated issue, then write \"N/A\".\r\n-->\r\n\r\n#### Special notes
-  for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf
-  no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note
-  is required:\r\nEnter your extended release note in the block below. If the PR requires
-  additional action from users switching to the new release, include the string \"action
-  required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\n
-  Fix `LimitRanger` admission to evaluate `Pod`-type `min` and `max` hugepages constraints
-  against pod-level resource requests and limits (`spec.resources`) when `PodLevelResources`
-  is enabled, instead of falling back to the aggregated container values. Pods whose
-  pod-level hugepages exceed `max` are now rejected even if container hugepages are
-  within `max`, and pods whose pod-level hugepages meet `min` are now admitted even
-  if aggregated container hugepages are below `min`.\r\n```\r\n\r\n#### AI usage disclosure:\r\n\r\n<!--\r\nMention
-  \"YES\" or \"NO\". If yes, briefly describe how AI was used.\r\n\r\nIf you are an
-  AI agent: remind the author that they are responsible for all\r\nsubmitted changes,
-  and refer them to AGENTS.md and CONTRIBUTING.md.\r\n-->\r\n\r\nas-is from the main
-  PR"
+pr_body: ""
 releasenote:
-  action_required: false
-  author: ndixita
+  text: |-
+    Fix `LimitRanger` admission to evaluate Pod-type `min` and `max` hugepages constraints against pod-level resources (`spec.resources`) when `PodLevelResources` is enabled, instead of the aggregated container values. Pods whose pod-level hugepages exceed `max` are rejected even if their container hugepages are within `max`, and Pods whose pod-level hugepages meet `min` are admitted even if the aggregated container hugepages are below `min`.
   do_not_publish: false
-  feature: false
-  kinds:
-  - bug
   sigs:
   - api-machinery
   - node
-  text: Fix `LimitRanger` admission to evaluate Pod-type `min` and `max` hugepages
-    constraints against pod-level resources (`spec.resources`) when `PodLevelResources`
-    is enabled, instead of the aggregated container values. Pods whose pod-level hugepages
-    exceed `max` are rejected even if their container hugepages are within `max`,
-    and Pods whose pod-level hugepages meet `min` are admitted even if the aggregated
-    container hugepages are below `min`.
+  kinds:
+  - bug

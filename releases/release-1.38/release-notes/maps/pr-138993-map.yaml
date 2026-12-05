@@ -1,6 +1,14 @@
----
 pr: 138993
-pr_body: ''
+pr_body: ""
 releasenote:
-  text: Internal test cleanup with no user-facing changes.
+  text: |-
+    Internal test cleanup with no user-facing changes.
   do_not_publish: true
+  sigs:
+  - network
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - kube-proxy

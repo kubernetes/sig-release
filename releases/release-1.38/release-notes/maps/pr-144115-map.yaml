@@ -1,49 +1,10 @@
 pr: 144115
-pr_body: |-
-  #### What type of PR is this?
-
-  /kind bug
-
-  #### What this PR does / why we need it:
-
-  With `DRAAdminAccess`, a claim with admin access should not block its device for other claims. That already holds when the admin access claim was allocated earlier or comes after the other claim. When it came first in the same `Allocate` call, its device was marked as in use, so a claim without admin access could not get it. That claim had to use another device, or the pod could not be scheduled on the node. `admin-access-before-regular-claim-single-device` from #144086 shows this. The claim that the scheduler creates for extended resources comes last, so it ran into this whenever the pod also had an unallocated admin access claim for the same device.
-
-  This started in 1.34 with #131299, which tracks exclusive devices allocated with admin access per claim so that a claim does not get such a device twice (#131269). Those devices now go into a separate set that is checked only for requests of the same claim. That test case now expects both allocations. New cases put a regular and an admin access request into one claim, in both orders, with one device and with two. Another one checks that backtracking releases a device allocated with admin access. The "Suspicious" notes from #144119 now describe the same-claim rule.
-
-  Devices that allow multiple allocations are not tracked this way, so requests in one claim can still share such a device, also with admin access. A new case covers that.
-
-  #### Which issue(s) this PR is related to:
-
-  Related to #140729
-
-  #### Special notes for your reviewer:
-
-  I asked about this in https://github.com/kubernetes/kubernetes/issues/140729#issuecomment-6828411902. The fix does not depend on the counter question there.
-
-  `deviceInUse` no longer sees devices allocated with admin access in the same `Allocate` call, so requests without admin access now also run the same-claim check.
-
-  How admin access uses counters and compatibility groups is not changed here (#140729, #144119).
-
-  #### Does this PR introduce a user-facing change?
-
-  ```release-note
-  DRA admin access: fixed a bug introduced in 1.34 where a ResourceClaim with admin access blocked its device for a later ResourceClaim without admin access in the same pod, if neither claim was allocated yet. The order is that of the pod's `spec.resourceClaims`, and the claim that the scheduler creates for extended resources comes last.
-  ```
-
-  #### AI usage disclosure:
-
-  YES. AI helped analyze the bug and write and test the patch.
+pr_body: ""
 releasenote:
-  action_required: false
-  author: thc1006
+  text: |-
+    DRA: Fixes a regression in 1.34 where a ResourceClaim with admin access could block a device for a ResourceClaim without admin access in the same pod, which could leave the pod unschedulable or force it onto a different device. This happened only when neither claim was allocated yet and the admin access claim came first in the order of the pod's `spec.resourceClaims`.
   do_not_publish: false
-  feature: false
-  kinds:
-  - bug
   sigs:
   - node
-  text: 'DRA: Fixes a regression in 1.34 where a ResourceClaim with admin access could
-    block a device for a ResourceClaim without admin access in the same pod, which
-    could leave the pod unschedulable or force it onto a different device. This happened
-    only when neither claim was allocated yet and the admin access claim came first
-    in the order of the pod''s `spec.resourceClaims`.'
+  kinds:
+  - bug
