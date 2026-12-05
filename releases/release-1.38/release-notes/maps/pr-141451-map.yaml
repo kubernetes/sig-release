@@ -1,0 +1,13 @@
+pr: 141451
+pr_body: ""
+releasenote:
+  text: |-
+    Added the `apiserver_watch_cache_stalled_watchers`, `apiserver_watch_cache_watcher_stalls_total` and `apiserver_watch_cache_watcher_skipped_events_total` metrics, which `kube-apiserver` exposes when the Alpha `WatchCacheStallResume` feature gate is enabled.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - instrumentation
+  kinds:
+  - feature
+  areas:
+  - apiserver

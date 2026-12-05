@@ -1,0 +1,13 @@
+pr: 144031
+pr_body: ""
+releasenote:
+  text: |-
+    Changed `kubelet` to prioritize pending pod resizes that are eligible to preempt (`PreemptLowerPriority`) ahead of equal-priority `PreemptNever` pod resizes when `InPlacePodVerticalScalingSchedulerPreemption` is enabled.
+  do_not_publish: false
+  sigs:
+  - node
+  - scheduling
+  kinds:
+  - bug
+  areas:
+  - kubelet

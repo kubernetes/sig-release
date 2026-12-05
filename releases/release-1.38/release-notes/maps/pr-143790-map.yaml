@@ -1,0 +1,11 @@
+pr: 143790
+pr_body: ""
+releasenote:
+  text: |-
+    Changed `DeviceTaintEvictionController` to stop counting a pod that is already terminating in `device_taint_eviction_controller_pod_deletions_total`, `device_taint_eviction_controller_pod_deletion_duration_seconds` or the `DeviceTaintRule` evicted pod count.
+  do_not_publish: false
+  sigs:
+  - apps
+  - scheduling
+  kinds:
+  - bug

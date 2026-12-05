@@ -1,0 +1,18 @@
+pr: 142885
+pr_body: ""
+releasenote:
+  text: |-
+    Added the `WorkloadControlledSwap` Alpha feature. When enabled, pods can declare `resources.limits.swap` at container and pod level, and swap limits can be changed in place through the pod `resize` subresource.
+  do_not_publish: false
+  sigs:
+  - apps
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - kubelet
+  - code-generation

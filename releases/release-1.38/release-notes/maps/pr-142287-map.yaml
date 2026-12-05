@@ -1,0 +1,15 @@
+pr: 142287
+pr_body: ""
+releasenote:
+  text: |-
+    Added a boolean `all` field to `DeviceTaintRule.spec.deviceSelector`. Setting `all: true` states a clear intent to match every device from every driver in the cluster. The field can't be set to `false`, and it can't be combined with other `deviceSelector` fields such as `driver`, `pool` or `device`.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - code-generation

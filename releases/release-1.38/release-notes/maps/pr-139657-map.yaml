@@ -1,0 +1,14 @@
+pr: 139657
+pr_body: ""
+releasenote:
+  text: |-
+    Added a test framework for controller failure injection.
+  do_not_publish: false
+  sigs:
+  - apps
+  - node
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test

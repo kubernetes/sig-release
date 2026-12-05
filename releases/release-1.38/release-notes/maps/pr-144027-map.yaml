@@ -1,0 +1,10 @@
+pr: 144027
+pr_body: ""
+releasenote:
+  text: |-
+    Updated Kubernetes to build using Go `v1.27.4`.
+  do_not_publish: false
+  sigs:
+  - release
+  kinds:
+  - bug

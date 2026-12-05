@@ -1,0 +1,12 @@
+pr: 141272
+pr_body: ""
+releasenote:
+  text: |-
+    Resolved a race condition in `kube-proxy` where health checks for deleted `externalTrafficPolicy: Local` services returned a 200 OK. This case correctly falls through to return a 503 Service Unavailable, consistent with the no-endpoints behavior.
+  do_not_publish: false
+  sigs:
+  - network
+  kinds:
+  - bug
+  areas:
+  - kube-proxy

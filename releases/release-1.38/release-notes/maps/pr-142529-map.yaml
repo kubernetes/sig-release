@@ -1,0 +1,15 @@
+pr: 142529
+pr_body: ""
+releasenote:
+  text: |-
+    Added the Alpha `kubelet_topology_manager_numa_score_selection_total` metric, a counter of the NUMA node elections whose outcome the `numa-allocation-strategy` Topology Manager policy option changed, labelled by the strategy in effect. A rising counter confirms the option is actively steering placement on that node.
+  do_not_publish: false
+  sigs:
+  - instrumentation
+  - node
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - kubelet

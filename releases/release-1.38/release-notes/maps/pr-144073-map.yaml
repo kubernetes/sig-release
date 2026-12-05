@@ -1,0 +1,11 @@
+pr: 144073
+pr_body: ""
+releasenote:
+  text: |-
+    Changed DRA admin access requests to no longer count against or reserve device capacity. A capacity request acts only as a filter.
+  do_not_publish: false
+  sigs:
+  - node
+  - scheduling
+  kinds:
+  - bug

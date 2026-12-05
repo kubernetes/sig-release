@@ -1,0 +1,17 @@
+pr: 142693
+pr_body: ""
+releasenote:
+  text: |-
+    Added the Alpha `CSIControllerGetNodeInfo` feature gate and the CSINode `spec.driverRegistrations` field. With the gate enabled, `kubelet` registers CSI drivers that advertise the `NODE_INFO_FROM_CONTROLLER` capability with only their node ID, and `external-attacher` reports their topology and volume attachment limit using `ControllerGetNodeInfo`.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - storage
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - code-generation
+  - dependency

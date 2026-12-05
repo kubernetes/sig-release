@@ -1,0 +1,13 @@
+pr: 142883
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed the `kubelet` logging spurious "not implemented" cgroup errors for every running pod on Windows nodes when the `InPlacePodLevelResourcesVerticalScaling` feature gate is enabled.
+  do_not_publish: false
+  sigs:
+  - node
+  - windows
+  kinds:
+  - bug
+  areas:
+  - kubelet

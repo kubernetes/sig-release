@@ -1,0 +1,14 @@
+pr: 143503
+pr_body: ""
+releasenote:
+  text: |-
+    Promoted the `EmptyDirVolumeMode` feature gate to Beta, enabled by default. Pods can set `emptyDir.mode` (for example, `01777` for the sticky bit) without extra configuration.
+  do_not_publish: false
+  sigs:
+  - node
+  - storage
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test

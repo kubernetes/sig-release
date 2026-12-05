@@ -1,0 +1,16 @@
+pr: 144295
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed a bug where `pod.spec.overhead` was double-counted in `k8s.io/component-helpers/resource` when evaluating `pod.status.allocatedResources` and `pod.status.resources` with the `InPlacePodLevelResourcesVerticalScaling` feature gate enabled.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - node
+  - scheduling
+  kinds:
+  - bug
+  - api-change
+  areas:
+  - code-generation

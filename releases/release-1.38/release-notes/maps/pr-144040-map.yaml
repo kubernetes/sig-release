@@ -1,0 +1,14 @@
+pr: 144040
+pr_body: ""
+releasenote:
+  text: |-
+    Changed `kubelet` to report pod resizes rejected for reasons that can only be resolved by changing the pod or the node configuration (such as an unmet node declared feature, a forbidden sysctl, an AppArmor profile that can't be enforced, or a disabled `PodLevelResources` feature gate) with `PodResizePending` reason `Infeasible` instead of `Deferred`, and to not retry them until the pod changes.
+  do_not_publish: false
+  sigs:
+  - node
+  - testing
+  kinds:
+  - bug
+  areas:
+  - test
+  - kubelet

@@ -1,0 +1,14 @@
+pr: 143939
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed `kubectl` treating arguments that contain `--kuberc=` (for example, `--from-literal=flags=--kuberc=/etc/kuberc`) as the `--kuberc` flag. Previously such commands failed with "error occurred while applying preferences".
+  do_not_publish: false
+  sigs:
+  - cli
+  - testing
+  kinds:
+  - bug
+  areas:
+  - test
+  - kubectl

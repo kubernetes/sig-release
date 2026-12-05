@@ -1,0 +1,14 @@
+pr: 143313
+pr_body: ""
+releasenote:
+  text: |-
+    Changed `kubectl drain` and `kubectl uncordon` to write the `DrainInProgress` and `Drained` Node conditions.
+  do_not_publish: false
+  sigs:
+  - cli
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - kubectl

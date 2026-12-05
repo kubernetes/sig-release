@@ -1,0 +1,10 @@
+pr: 144257
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed a crash in `kube-controller-manager` and `kubelet` caused by inline vSphere volumes.
+  do_not_publish: false
+  sigs:
+  - storage
+  kinds:
+  - bug

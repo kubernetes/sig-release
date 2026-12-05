@@ -1,0 +1,23 @@
+pr: 143715
+pr_body: ""
+releasenote:
+  text: |-
+    Added a new `pods/dynamic` subresource that allows regular containers to be added to and removed from running pods, behind the `DynamicContainers` Alpha feature gate. Update permission on `pods/dynamic` isn't granted by the default `admin`, `edit`, or `view` roles and must be granted explicitly.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - architecture
+  - auth
+  - autoscaling
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - kubelet
+  - apiserver
+  - conformance

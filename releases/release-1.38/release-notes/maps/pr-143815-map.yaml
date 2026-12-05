@@ -1,0 +1,12 @@
+pr: 143815
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed `kube-apiserver` manifest-based admission reload metrics: `apiserver_manifest_admission_config_controller_automatic_reloads_total{status="failure"}` counts an invalid manifest change once instead of once per filesystem event and once per minute while it stays in place, and restoring valid manifests records a successful reload.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  kinds:
+  - bug
+  areas:
+  - apiserver

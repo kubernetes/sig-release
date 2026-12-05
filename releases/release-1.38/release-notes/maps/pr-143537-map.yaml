@@ -1,0 +1,17 @@
+pr: 143537
+pr_body: ""
+releasenote:
+  text: |-
+    Changed Job suspension to delete only the PodGroup and keep the Workload. On resume, the controller creates a new PodGroup before creating pods, so the Job is scheduled as a new gang.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - scheduling
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - code-generation

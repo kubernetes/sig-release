@@ -1,0 +1,19 @@
+pr: 144270
+pr_body: ""
+releasenote:
+  text: |-
+    Restored the cost estimates for rules that index a `split()` or `findAll()` result to their Kubernetes `v1.37` values.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - auth
+  - cloud-provider
+  - node
+  - scheduling
+  kinds:
+  - cleanup
+  - regression
+  areas:
+  - apiserver
+  - cloudprovider
+  - dependency

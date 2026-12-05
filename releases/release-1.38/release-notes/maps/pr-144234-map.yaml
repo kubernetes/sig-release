@@ -1,0 +1,12 @@
+pr: 144234
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed in-place pod resize leaving the pod cgroup at its old size if the pod cgroup update failed or the `kubelet` restarted mid-resize. Resizing a non-running container also resizes the pod cgroup.
+  do_not_publish: false
+  sigs:
+  - node
+  kinds:
+  - bug
+  areas:
+  - kubelet

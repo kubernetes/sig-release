@@ -1,0 +1,13 @@
+pr: 143874
+pr_body: ""
+releasenote:
+  text: |-
+    Added `openapi3.NewRootAndResources` to `client-go` for cached, GVK-indexed OpenAPI v3 lookups, which `kubectl` uses.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - cli
+  kinds:
+  - bug
+  areas:
+  - kubectl

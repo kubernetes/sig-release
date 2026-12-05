@@ -1,0 +1,14 @@
+pr: 138454
+pr_body: ""
+releasenote:
+  text: |-
+    Added the `CSIGlobalMountReconstruction` Alpha feature gate. When enabled, `kubelet` asks each volume plugin for the volumes it still has staged, so a CSI volume left staged after a restart or a node reboot is unstaged instead of leaking its global mount. CSI reconstruction and unmounting fall back to the `vol_data.json` stored beside the global mount when the pod-local copy is missing or corrupt (issues #101791 and #121937).
+  do_not_publish: false
+  sigs:
+  - node
+  - storage
+  kinds:
+  - bug
+  - feature
+  areas:
+  - kubelet

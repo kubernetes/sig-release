@@ -1,0 +1,12 @@
+pr: 144041
+pr_body: ""
+releasenote:
+  text: |-
+    Promoted the `WatchCacheStallResume` feature gate to Beta, enabled by default.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  kinds:
+  - feature
+  areas:
+  - apiserver

@@ -1,0 +1,14 @@
+pr: 143760
+pr_body: ""
+releasenote:
+  text: |-
+    Changed `kubelet` to configure pod-level and container-level cgroup v2 swap limits (`memory.swap.max`) for pods with pod-level resources (`PodLevelResources`) when `memorySwap.swapBehavior` is set to `LimitedSwap`.
+  do_not_publish: false
+  sigs:
+  - node
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - kubelet

@@ -1,0 +1,14 @@
+pr: 143368
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed `TestGetCPULimitCgroupExpectations` in `e2e.test` when run from non-Linux platforms.
+  do_not_publish: false
+  sigs:
+  - node
+  - testing
+  kinds:
+  - bug
+  areas:
+  - test
+  - conformance

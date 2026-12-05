@@ -1,0 +1,10 @@
+pr: 143865
+pr_body: ""
+releasenote:
+  text: |-
+    Locked the `PodCertificateRequest` feature gate to enabled.
+  do_not_publish: false
+  sigs:
+  - auth
+  kinds:
+  - feature

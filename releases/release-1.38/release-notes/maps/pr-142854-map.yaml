@@ -1,0 +1,16 @@
+pr: 142854
+pr_body: ""
+releasenote:
+  text: |-
+    Added the Alpha `NodeMemoryReservationPolicy` feature gate and support for the `Soft` and `Hard` memory reservation policies.
+  do_not_publish: false
+  sigs:
+  - instrumentation
+  - node
+  - testing
+  kinds:
+  - api-change
+  areas:
+  - test
+  - kubelet
+  - code-generation

@@ -1,0 +1,10 @@
+pr: 144115
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed a DRA regression in `v1.34` where a ResourceClaim with admin access could block a device for a ResourceClaim without admin access in the same pod, which could leave the pod unschedulable or force it onto a different device. This happened only when neither claim was allocated yet and the admin access claim came first in the order of the pod's `spec.resourceClaims`.
+  do_not_publish: false
+  sigs:
+  - node
+  kinds:
+  - bug

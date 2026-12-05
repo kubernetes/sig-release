@@ -1,0 +1,10 @@
+pr: 143977
+pr_body: ""
+releasenote:
+  text: |-
+    Removed extra ResourceSlice sorting for binding conditions from the DRA scheduler code when the binding conditions feature is disabled, which slightly reduces overhead.
+  do_not_publish: false
+  sigs:
+  - node
+  kinds:
+  - cleanup

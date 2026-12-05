@@ -1,0 +1,12 @@
+pr: 140809
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed a `kubelet` bug in pod-level resource status reporting where pod overhead was not properly accounted for when falling back to requested resources or could be double-added across status updates.
+  do_not_publish: false
+  sigs:
+  - node
+  kinds:
+  - bug
+  areas:
+  - kubelet

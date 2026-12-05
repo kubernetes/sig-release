@@ -1,0 +1,10 @@
+pr: 143108
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed `mount-utils` to correctly handle kernel-escaped mount paths when listing mounts and finding references.
+  do_not_publish: false
+  sigs:
+  - storage
+  kinds:
+  - bug

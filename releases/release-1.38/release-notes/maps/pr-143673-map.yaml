@@ -1,0 +1,21 @@
+pr: 143673
+pr_body: ""
+releasenote:
+  text: |-
+    Added support for specifying whether to unshare cgroup namespaces (KEP-5714).
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - auth
+  - autoscaling
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - kubelet
+  - code-generation

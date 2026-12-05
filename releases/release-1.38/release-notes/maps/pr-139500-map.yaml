@@ -1,0 +1,15 @@
+pr: 139500
+pr_body: ""
+releasenote:
+  text: |-
+    Added the Alpha `kubelet_cri_list_streaming_total` counter, exposed when the `CRIListStreaming` feature gate is enabled, to track CRI list streaming RPC attempts by operation type and result (success, error, or fallback to unary RPCs).
+  do_not_publish: false
+  sigs:
+  - instrumentation
+  - node
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - kubelet

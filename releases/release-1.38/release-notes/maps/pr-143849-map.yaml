@@ -1,0 +1,10 @@
+pr: 143849
+pr_body: ""
+releasenote:
+  text: |-
+    Changed `client-go` to send a request once more through another connection pool member when `MinConnectionPoolSize` is set and the member chosen for the request fails to connect to the server. The new Beta `ClientsAllowConnectionPoolFailureAvoidance` feature gate (enabled by default) controls this behavior.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  kinds:
+  - feature

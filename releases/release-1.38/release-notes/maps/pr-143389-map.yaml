@@ -1,0 +1,13 @@
+pr: 143389
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed Pod creation failures for dotted Job names under `WorkloadWithJob`.
+  do_not_publish: false
+  sigs:
+  - apps
+  - testing
+  kinds:
+  - bug
+  areas:
+  - test

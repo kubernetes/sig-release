@@ -1,6 +1,0 @@
----
-pr: 138993
-pr_body: ''
-releasenote:
-  text: Internal test cleanup with no user-facing changes.
-  do_not_publish: true

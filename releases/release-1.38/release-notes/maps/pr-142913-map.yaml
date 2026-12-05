@@ -1,0 +1,16 @@
+pr: 142913
+pr_body: ""
+releasenote:
+  text: |-
+    Added an optional `name` field to PodFailurePolicy rules. Job failure condition reasons identify the matching rule, and unnamed rules use their index.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - code-generation

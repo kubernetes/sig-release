@@ -1,0 +1,11 @@
+pr: 144656
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed an HTTP/2 stream reset while reading a response body being logged at error level and returned as an unexpected error in `client-go` built with Go 1.27 or later. It is again reported as a stream error.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  kinds:
+  - bug
+  - regression

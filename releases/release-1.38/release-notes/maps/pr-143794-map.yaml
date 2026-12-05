@@ -1,0 +1,12 @@
+pr: 143794
+pr_body: ""
+releasenote:
+  text: |-
+    Changed `kube-proxy` to honor `conntrack.min` (`--conntrack-min`) when it is set above the default 1048576 cap on `nf_conntrack_max`. Previously the cap took precedence over `min` on nodes where `conntrack.maxPerCore` times the number of CPUs exceeded the cap.
+  do_not_publish: false
+  sigs:
+  - network
+  kinds:
+  - bug
+  areas:
+  - kube-proxy

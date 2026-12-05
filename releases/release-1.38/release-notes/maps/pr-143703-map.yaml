@@ -1,0 +1,13 @@
+pr: 143703
+pr_body: ""
+releasenote:
+  text: |-
+    Implemented the `WatchCacheStallResume` feature gate to resynchronize watchers in the background.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - etcd
+  kinds:
+  - feature
+  areas:
+  - apiserver

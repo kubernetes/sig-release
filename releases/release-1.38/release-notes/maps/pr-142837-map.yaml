@@ -1,0 +1,14 @@
+pr: 142837
+pr_body: ""
+releasenote:
+  text: |-
+    Changed the `kubelet` `--system-reserved` and `--kube-reserved` flags to accept hugepage resources (for example, `--system-reserved=hugepages-2Mi=64Mi`). Reserved hugepages are subtracted from node allocatable, which allows administrators to set aside hugepage capacity for system or host services outside of Kubernetes components.
+  do_not_publish: false
+  sigs:
+  - node
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - kubelet

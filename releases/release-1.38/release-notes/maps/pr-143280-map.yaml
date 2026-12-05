@@ -1,0 +1,21 @@
+pr: 143280
+pr_body: ""
+releasenote:
+  text: |-
+    Added an Alpha `spec.podNetwork` field to Pods (feature gate `NetworkIsolatedPods`) with values `Default` and `Isolated`. `Isolated` runs the pod in a network namespace with only a loopback interface, not attached to the pod network. Such pods get no pod IP, may not use `hostPorts` or network probes, and are only scheduled to nodes whose container runtime reports the new CRI `RuntimeFeatures.pod_network_isolated` capability.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - autoscaling
+  - network
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - kubelet
+  - code-generation

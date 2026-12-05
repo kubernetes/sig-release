@@ -1,0 +1,19 @@
+pr: 140629
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed a limitation where the Pod `/resize` subresource didn't support updating the CPUs of in-place Guaranteed QoS Pods managed by the `static` CPU Manager policy.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - cli
+  - node
+  - testing
+  kinds:
+  - bug
+  - feature
+  areas:
+  - test
+  - kubelet
+  - kubectl
+  - e2e-test-framework

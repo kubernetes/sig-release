@@ -1,0 +1,16 @@
+pr: 143864
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed `kubelet` eviction ranking and critical-pod preemption treating pods with pod-level resources as requesting zero for resources not set at the pod level (for example, `ephemeral-storage`).
+  do_not_publish: false
+  sigs:
+  - apps
+  - autoscaling
+  - node
+  - scheduling
+  - storage
+  kinds:
+  - cleanup
+  areas:
+  - kubelet

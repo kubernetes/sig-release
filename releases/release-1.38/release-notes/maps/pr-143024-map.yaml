@@ -1,0 +1,18 @@
+pr: 143024
+pr_body: ""
+releasenote:
+  text: |-
+    Added in-process authorization condition evaluation using CEL.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - auth
+  - instrumentation
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - apiserver
+  - code-generation

@@ -1,0 +1,20 @@
+pr: 143242
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed device availability accounting in ResourcePoolStatusRequest (Alpha), which reports incomplete pools after bounded retries. Added warning events and metrics for incomplete requests and processing duration.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - cli
+  - instrumentation
+  - node
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - kubectl
+  - code-generation

@@ -1,0 +1,21 @@
+pr: 139277
+pr_body: ""
+releasenote:
+  text: |-
+    Added per-pod PID limits (Alpha, `PerPodPIDLimit` feature gate). Users can set `spec.resources.limits.pids` to limit the total number of processes in a pod. The effective limit is the lower of the node `podPidsLimit` and the pod PID limit. This feature requires cgroup v2 and the `PodLevelResources` feature gate.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - autoscaling
+  - instrumentation
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - kubelet
+  - code-generation

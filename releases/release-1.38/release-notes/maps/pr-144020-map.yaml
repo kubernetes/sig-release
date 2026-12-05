@@ -1,0 +1,14 @@
+pr: 144020
+pr_body: ""
+releasenote:
+  text: |-
+    Introduced the Beta feature gate `ContainerScopedProbes` in `kubelet` to bind probe worker lifecycles directly to container start/stop events and runtime state reconciliation.
+  do_not_publish: false
+  sigs:
+  - node
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - kubelet

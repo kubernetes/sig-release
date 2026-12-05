@@ -1,0 +1,14 @@
+pr: 142571
+pr_body: ""
+releasenote:
+  text: |-
+    Changed `kubelet` to use matching mirror Pod status to restore static Pod readiness and container startup status after a `kubelet` restart when `ChangeContainerStatusOnKubeletRestart` is disabled.
+  do_not_publish: false
+  sigs:
+  - node
+  - testing
+  kinds:
+  - bug
+  areas:
+  - test
+  - kubelet

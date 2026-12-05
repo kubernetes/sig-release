@@ -1,0 +1,20 @@
+pr: 137568
+pr_body: ""
+releasenote:
+  text: |-
+    Added Alpha support for configuring container cgroup mounts with `securityContext.cgroupOptions.mountMode`, including read-write cgroup v2 access for unprivileged containers. The `CgroupOptions` feature gate controls this feature and is disabled by default.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - auth
+  - autoscaling
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - api-change
+  areas:
+  - test
+  - kubelet
+  - code-generation

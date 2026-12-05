@@ -1,0 +1,15 @@
+pr: 143364
+pr_body: ""
+releasenote:
+  text: |-
+    Added the `--disable-pod-subresources` flag to `kube-apiserver`, which can disable select pod subresources.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - node
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - apiserver

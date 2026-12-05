@@ -1,0 +1,16 @@
+pr: 143641
+pr_body: ""
+releasenote:
+  text: |-
+    Updated the default etcd version to `v3.7.3`.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - cluster-lifecycle
+  - etcd
+  - testing
+  kinds:
+  - cleanup
+  areas:
+  - test
+  - kubeadm

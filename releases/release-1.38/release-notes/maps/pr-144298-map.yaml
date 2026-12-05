@@ -1,0 +1,12 @@
+pr: 144298
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed `kubelet` logging an error when reading pod-level cgroup config for a pod whose cgroup has already been removed during teardown. Such pods report their effective allocated resources.
+  do_not_publish: false
+  sigs:
+  - node
+  kinds:
+  - bug
+  areas:
+  - kubelet
