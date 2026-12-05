@@ -1,0 +1,33 @@
+pr: 143357
+pr_body: "#### What type of PR is this?\r\n\r\n/kind feature\r\n\r\n#### What this
+  PR does / why we need it:\r\n\r\nPromotes `apiserver_admission_webhook_request_total`
+  to BETA. Introduces BETA `_total` replacements for the admission webhook rejection
+  and fail-open counters, while retaining their deprecated `_count` aliases for a
+  one-release migration window.\r\n\r\n#### Which issue(s) this PR is related to:\r\n\r\nSplit
+  from #136196\r\nRelated #136304\r\n\r\n#### Special notes for your reviewer:\r\n\r\nThese
+  metrics have been tested in `staging/src/k8s.io/apiserver/pkg/admission/metrics/metrics_test.go`.
+  We're good to move this to BETA.\r\n\r\n#### Does this PR introduce a user-facing
+  change?\r\n\r\n```release-note\r\n[Action required]\r\nkube-apiserver: promoted
+  `apiserver_admission_webhook_request_total` to BETA. Added `apiserver_admission_webhook_rejection_total`
+  and `apiserver_admission_webhook_fail_open_total` as BETA replacements for the deprecated
+  `apiserver_admission_webhook_rejection_count` and `apiserver_admission_webhook_fail_open_count`
+  metrics.\r\n```\r\n\r\n#### AI usage disclosure:\r\n\r\nYES, AI was used to review
+  the metric lifecycle changes, test coverage, and PR wording. All changes were reviewed
+  and validated by the author."
+releasenote:
+  action_required: true
+  areas:
+  - apiserver
+  - stable-metrics
+  author: tico88612
+  do_not_publish: false
+  feature: true
+  kinds:
+  - feature
+  sigs:
+  - api-machinery
+  - instrumentation
+  text: 'kube-apiserver: promoted `apiserver_admission_webhook_request_total` to Beta.
+    Added `apiserver_admission_webhook_rejection_total` and `apiserver_admission_webhook_fail_open_total`
+    as Beta replacements for the deprecated `apiserver_admission_webhook_rejection_count`
+    and `apiserver_admission_webhook_fail_open_count` metrics.'

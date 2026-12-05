@@ -1,0 +1,71 @@
+pr: 143755
+pr_body: |
+  #### What type of PR is this?
+
+  /kind bug
+
+  #### What this PR does / why we need it:
+
+  `HandlePodAdditions` sorts pods only by creation time. After a kubelet restart, it re-admits the pods that were running before the restart, together with new pods. A new pod can be older than a running pod, e.g. because it waited long to be scheduled. Then the new pod is admitted first. It can take the resources of the running pod, and the running pod is rejected and killed.
+
+  The cause is that `allocationManager.AddPod` gets `GetActivePods()`, which only includes the pods added in earlier iterations of the loop. A running pod that comes later in the order is not counted yet.
+
+  This PR sorts the pods in each batch in two groups:
+  1. pods that were admitted before (pods with an entry in the allocation checkpoint),
+  2. new pods.
+
+  Each group is sorted by creation time. The change applies to all resources (not only to exclusive CPUs)
+
+  #### Which issue(s) this PR is related to:
+
+  The problem and the fix come from the review of #143400 (KEP-5554, in-place resize of exclusive CPUs):
+  - https://github.com/kubernetes/kubernetes/pull/143400#discussion_r4395333435: restart after the allocation is persisted and before the CPU manager commits it, with a new pod taking the CPUs.
+  - https://github.com/kubernetes/kubernetes/pull/143400#discussion_r4445003146: proposal to always admit already allocated pods before new pods.
+  - https://github.com/kubernetes/kubernetes/pull/143400#discussion_r4448229091: the ordering problem affects the allocation manager in general; fixing the order lets #143400 drop the pending resize in the CPU manager checkpoint.
+
+  KEP: https://github.com/kubernetes/enhancements/issues/5554
+
+  #### Special notes for your reviewer:
+
+  **What this PR fixes:** within one batch from a pod source, an already admitted pod is always admitted before a new pod. A new pod can no longer take its resources, even if it is older.
+
+  **What this PR does not fix: pods from different sources.** The kubelet gets a separate `HandlePodAdditions` call for each source (file, http, API server), and the order applies only within one call. After a restart, the file source can be processed before the API server source. Then a new static pod is admitted before the running pods from the API server are added, and it can still take their resources. In that case the running pod is rejected on re-admission, as it is today. Fixing this would require holding new pods until all sources are ready, which changes the kubelet startup behavior. We accept this gap for now.
+
+  Mirror pods never have an allocation, so they go to the end of the batch. Their handling does not depend on the order.
+
+  **Tests:**
+  - Unit tests: `TestSortPodsForAdmission` (the sort function) and `TestHandlePodAdditionsAdmitsAllocatedPodsFirst` (a new older pod does not fit next to an admitted pod and is rejected).
+  - e2e_node: a table test in `restart_test.go`. New pods are created unbound, so they are older (node e2e has no scheduler). They are bound with `pods/binding` while the kubelet is stopped. Entries:
+    - a new pod does not fit next to an admitted pod,
+    - the same after an in-place resize of the admitted pod,
+    - only the older of two new pods fits.
+
+    A filler pod leaves exactly 1000m of CPU free, so the CPU requests in the entries do not depend on the node size. Pods are created one second apart, because creation timestamps have a resolution of one second.
+
+  All entries fail without the fix. Unit tests and the e2e_node tests pass locally.
+
+  #### Does this PR introduce a user-facing change?
+
+  ```release-note
+  Fixed a bug where, after a kubelet restart, a new pod that was created earlier than a running pod could be admitted first, take the resources of the running pod, and cause the running pod to be rejected.
+  ```
+
+  #### AI usage disclosure:
+
+  YES: AI was used for creation of draft of this PR (then edited manually by the author) and creation of commit message and descriptions
+releasenote:
+  action_required: false
+  areas:
+  - test
+  - kubelet
+  author: lukaszwojciechowski
+  do_not_publish: false
+  feature: false
+  kinds:
+  - bug
+  sigs:
+  - node
+  - testing
+  text: Fixed a bug where, after a kubelet restart a new pod that was created earlier
+    than a running pod could be admitted first, take the resources of the running
+    pod, and cause the running pod to be rejected.

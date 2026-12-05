@@ -1,0 +1,63 @@
+pr: 143779
+pr_body: |
+  #### What type of PR is this?
+
+  /kind feature
+  /kind api-change
+
+  #### What this PR does / why we need it:
+
+  Alpha implementation of [KEP-6406](https://kep.k8s.io/6406). A DeviceClass can set `extendedResourceCapacityRequests`, and the scheduler requests that capacity for each device it allocates for the class's extended resource. This lets a plain extended resource request (for example `nvidia.com/gpu.shared: 1`) be served by a share of a device with `allowMultipleAllocations: true`.
+
+  - API: new optional `DeviceClassSpec.extendedResourceCapacityRequests` field, behind the alpha `DRAExtendedResourceCapacity` gate, which depends on `DRAConsumableCapacity`.
+  - Scheduler: copies the capacity onto every device request it creates for the pod's extended resources. If the gate is off in the scheduler, nodes that would need DRA for such a class are rejected.
+
+  #### Which issue(s) this PR is related to:
+
+  KEP: https://github.com/kubernetes/enhancements/issues/6406
+
+  #### Special notes for your reviewer:
+
+  Not included yet: e2e tests, and NodeResourcesFit scoring that accounts for the capacity each allocation consumes.
+
+  #### Does this PR introduce a user-facing change?
+
+  ```release-note
+  Added the alpha `DRAExtendedResourceCapacity` feature gate. When enabled, a DeviceClass can set `spec.extendedResourceCapacityRequests` so that extended resource requests consume that capacity from shareable DRA devices.
+  ```
+
+  #### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:
+
+  ```docs
+  [KEP]: https://github.com/kubernetes/enhancements/tree/master/keps/sig-scheduling/6406-dra-extended-resource-capacity
+  ```
+
+  /sig scheduling
+  /sig node
+  /wg device-management
+  /cc @pohly @johnbelamaric
+
+  AI Usage: Created with AI assistance (Claude), reviewed and tested locally.
+releasenote:
+  action_required: false
+  areas:
+  - test
+  - code-generation
+  author: shivamerla
+  do_not_publish: false
+  documentation:
+  - description: '[KEP]'
+    type: KEP
+    url: https://github.com/kubernetes/enhancements/tree/master/keps/sig-scheduling/6406-dra-extended-resource-capacity
+  feature: true
+  kinds:
+  - api-change
+  - feature
+  sigs:
+  - api-machinery
+  - node
+  - scheduling
+  - testing
+  text: Added the Alpha `DRAExtendedResourceCapacity` feature gate. When enabled,
+    a DeviceClass can set `spec.extendedResourceCapacityRequests` so that extended
+    resource requests consume that capacity from shareable DRA devices.

@@ -1,0 +1,43 @@
+pr: 143833
+pr_body: "Ref https://github.com/kubernetes/enhancements/issues/6404\r\n\r\n/kind
+  feature\r\n\r\nComparing max throughput benchmark results with 6k qps send of PATCH
+  requests on 10KB pod objects:\r\n* latest CI run https://prow.k8s.io/view/gcs/kubernetes-ci-logs/logs/ci-kubernetes-benchmark-write-throughput-max-scale/2119387633426632704/
+  \r\n* PR resubmit https://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/143833/pull-kubernetes-benchmark-write-throughput-max-scale/2119183798368210944\r\n\r\nEnabling
+  ConsistentGetFromCache by default prevents positive-feedback write collapse under
+  high churn and raises sustained pod write throughput by 63% (3,675 -> 6,001 PATCH/s).
+  Request rate saturate `etcd` with immediate conflicts retries, pins all `368` APF
+  seats, and drops `27.8%` of traffic with `HTTP 429`. ConsistentGetFromCache paces
+  conflict retries on `watchCache` freshness eliminates retry storm, cuts `etcd` peak
+  heap by 84% (`3.12 GB -> 492 MB`), and lowers client-observed end-to-end `PATCH`
+  P99 latency from `862 ms` to `323 ms`.\r\n\r\n### Latency Tradeoff\r\n\r\nRouting
+  consistent reads (`resourceVersion=\"\"`) and conflict recovery through `watchCache`
+  trades slightly higher server-handler tail latency on single-key reads and conflicting
+  writes for eliminating APF queueing:\r\n- Server-handler `PATCH` latency (`APIResponsiveness`,
+  excluding APF wait): P50 drops `84 ms -> 29 ms` and P90 drops `170 ms -> 87 ms`,
+  while P99 rises `198 ms -> 347 ms` because the `8.5%` conflicting writes wait for
+  `watchCache` catch-up instead of reading inline from `etcd`.\r\n- Consistent `GET
+  pods` (`RV=\"\"`) latency: P50 rises `34 ms -> 164 ms` (P99 `167 ms -> 391 ms`),
+  as consistent `GET`s wait for `watchCache` freshness rather than issuing direct
+  `etcd` `Range` calls.\r\n\r\n### Scalability tests results:\r\n\r\nPASS. ConsistentGetFromCache
+  eliminates direct etcd get calls (-100%), reduces cluster-wide kube-apiserver and
+  etcd allocation rates (-8.8% / -11.2% avg, -16.2% / -16.7% P99), lowers 3-master
+  kube-apiserver CPU P99 (-7.9%), and improves LIST pods P99 (12.49s -> 11.20s, -10.3%)
+  and WatchCacheLag Max (14.06s -> 8.06s, -42.6%).\r\n\r\n```release-note\r\nFlip
+  ConsistentGetFromCache feature gate to Beta default\r\n```\r\n\r\n#### AI usage
+  disclosure:\r\n\r\nYes"
+releasenote:
+  action_required: false
+  areas:
+  - test
+  - apiserver
+  author: serathius
+  do_not_publish: false
+  feature: true
+  kinds:
+  - feature
+  sigs:
+  - api-machinery
+  - etcd
+  - node
+  - testing
+  text: The `ConsistentGetFromCache` feature gate is promoted to Beta by default.

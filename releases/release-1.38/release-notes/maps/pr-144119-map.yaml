@@ -1,0 +1,46 @@
+pr: 144119
+pr_body: "#### What type of PR is this?\r\n\r\n/kind bug\r\n\r\n#### What this PR
+  does / why we need it:\r\n\r\nFix administrative access to partitionable DRA devices
+  being blocked by exhausted shared counters or restricting ordinary requests during
+  the same scheduling attempt.\r\n\r\nAdministrative requests skip shared-counter
+  availability checks, reservations and compatibility-group participation in all three
+  allocator implementations. Ordinary allocations retain their existing counter and
+  device-capacity accounting. This builds on the consumable-capacity admin-access
+  fix merged in #144073 and reuses the existing capacity tracking.\r\n\r\nThis affects
+  `DRAAdminAccess` together with `DRAPartitionableDevices`, and `DRADeviceCompatibilityGroups`
+  when enabled. Request-driven shared consumable capacity remains separate in #140084.
+  Whether and how a DRA driver supports mixed administrative and ordinary access is
+  driver-specific.\r\n\r\n#### Which issue(s) this PR is related to:\r\n\r\nReplaces
+  #144032, which is closed. The earlier review discussion remains there.\r\n\r\nRelated
+  to #140084 and #144073.\r\n\r\n#### Special notes for your reviewer:\r\n\r\nUpdates
+  the existing exhausted-counter, regular-before-admin and multi-request cases, including
+  an ordinary request in the existing empty-state case. The only new test is a compatibility-group
+  regression using the existing test-table constructors. There are no API or generated-file
+  changes.\r\n\r\nLocal validation at commit `53dac9e532c8`:\r\n\r\n- The four updated
+  cases fail with the pre-fix experimental allocator and pass with the fix.\r\n- All
+  6,696 structured allocator and dynamicresources scheduler tests pass with the race
+  detector.\r\n- Formatting, imports, changed-file boilerplate, strict lint and hints
+  lint pass.\r\n\r\nFull-repository verification, cross-platform typecheck, DRA integration
+  and cluster E2E were not run locally. This replacement needs fresh CI and review
+  approvals.\r\n\r\n#### Does this PR introduce a user-facing change?\r\n\r\n```release-note\r\nDRA:
+  during scheduling, admin access requests no longer check the partitioning of partitionable
+  devices, i.e. they ignore counter consumption. An admin workload accessing a full
+  device does not block a workload asking for a sub-partition (already worked), nor
+  does a running workload block admin access (fixed now). If and how a DRA driver
+  supports such mixed usage and whether it supports admin access at all depends on
+  the DRA driver.\r\n```\r\n\r\n#### AI usage disclosure:\r\n\r\nYES. AI assistance
+  (Codex) was used to code and write unit-tests\r\n"
+releasenote:
+  action_required: false
+  author: SchSeba
+  do_not_publish: false
+  feature: false
+  kinds:
+  - bug
+  sigs:
+  - node
+  text: 'DRA: Fixes a bug where admin access to partitionable devices could be blocked
+    by exhausted shared counters. Admin access requests skip counter checks and reservations
+    during scheduling, so a running workload no longer prevents admin access. Whether
+    a DRA driver supports admin access, or mixed use of a device by admin and regular
+    workloads, depends on the driver.'

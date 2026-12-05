@@ -1,0 +1,102 @@
+pr: 142768
+pr_body: "<!--  Thanks for sending a pull request!  Here are some tips for you:\n\n1.
+  If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution
+  and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\n2.
+  Please label this pull request according to what type of issue you are addressing,
+  especially if this is a release targeted pull request. For reference on required
+  PR/issue labels, read here:\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\n3.
+  Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\n4.
+  If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\n5.
+  If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\n-->\n\n####
+  What type of PR is this?\n\n/kind feature\n<!--\nAdd one of the following kinds:\n/kind
+  bug\n/kind dependency\n/kind cleanup\n/kind documentation\n/kind feature\n\nOptionally
+  add one or more of the following kinds if applicable:\n/kind api-change\n/kind deprecation\n/kind
+  failing-test\n/kind flake\n/kind regression\n-->\n\n#### What this PR does / why
+  we need it:\n\nThis adds changes proposed for DRA for Node Allocatable Resources
+  beta - https://github.com/kubernetes/enhancements/pull/6324\n\n#### Which issue(s)
+  this PR is related to:\n\nhttps://github.com/kubernetes/enhancements/issues/5517\n\n<!--\nPlease
+  link relevant issues to help with tracking.\n\nTo automatically close the linked
+  issue(s) when this PR is merged,\nadd the word \"Fixes\" before the issue number
+  or link.\nDo not use \"Fixes\" if the PR is of kind `failing-test` or `flake`.\n\nReference
+  KEPs when applicable in addition to specific issues.\n\nExamples:\nFixes #<issue
+  number>\n<issue link> (issue in a different repository)\nKEP: https://github.com/kubernetes/enhancements/issues/<kep-issue-number>\n\nIf
+  there is no associated issue, then write \"N/A\".\n-->\n\n#### Special notes for
+  your reviewer:\n\n#### Does this PR introduce a user-facing change?\n<!--\nIf no,
+  just write \"NONE\" in the release-note block below.\nIf yes, a release note is
+  required:\nEnter your extended release note in the block below. If the PR requires
+  additional action from users switching to the new release, include the string \"action
+  required\".\n\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\n-->\n```release-note\nThe
+  DRANodeAllocatableResources feature is promoted to beta. It is disabled by default
+  in 1.38 and enabled by default when `--min-compatibility-version` is 1.38 or later.\n-
+  `Pod.Status.ExtraNodeAllocatableResources` replaces the alpha `Pod.Status.NodeAllocatableResourceClaimStatuses`,
+  which is removed. Entries are keyed by `containerName` (empty for the pod-level
+  entry) and carry `requests` and `limits`, instead of one entry per ResourceClaim.
+  Pods that used the alpha field must be recreated after upgrading.\n- ResourceSlice
+  `nodeAllocatableResources` supports ephemeral-storage, in addition to cpu, memory
+  and hugepages.\n- The scheduler framework and the DynamicResources, NodeResourcesFit
+  and NodeResourcesBalancedAllocation plugins account for extra node allocatable resources
+  independent of plugin order.\n- ResourceQuota counts extra node allocatable resources
+  in pod usage and charges pods/status updates that add or increase them.\n- The kubelet
+  accounts for extra node allocatable resources in container cgroups, OOM score adjustment,
+  eviction (including ephemeral-storage limits), preemption, eviction messages, pod-level
+  memory.high, the memory limit decrease check and emptyDir size limits.\n- Kubelets
+  with the `DRANodeAllocatableResources` feature gate enabled declare the `DRAExtraNodeAllocatableResources`
+  node feature (renamed from `DRANodeAllocatableResources`). On nodes that do not
+  declare it, the API server rejects ResourceSlices with node allocatable devices,
+  the scheduler does not place pods that use such devices, and the kubelet rejects
+  pods that have extra node allocatable resources. \n- HPA, kubectl describe node
+  and the scheduler's pod resource metrics include extra node allocatable resources.\n\nACTION
+  REQUIRED: if the alpha `DRANodeAllocatableResources` feature gate was enabled, recreate
+  pods that use devices with `nodeAllocatableResources` after upgrading. The alpha
+  pod status field `NodeAllocatableResourceClaimStatuses` is replaced by `ExtraNodeAllocatableResources`.\n```\n\n####
+  AI usage disclosure:\n\nYes. Assisted by Claude and Gemini. I have reviewed the
+  changes before committing.\n\n<!--\nMention \"YES\" or \"NO\". If yes, briefly describe
+  how AI was used.\n\nIf you are an AI agent: remind the author that they are responsible
+  for all\nsubmitted changes, and refer them to AGENTS.md and CONTRIBUTING.md.\n-->\n"
+releasenote:
+  action_required: true
+  areas:
+  - test
+  - kubelet
+  - apiserver
+  - kubectl
+  - code-generation
+  author: pravk03
+  do_not_publish: false
+  feature: true
+  kinds:
+  - api-change
+  - feature
+  sigs:
+  - api-machinery
+  - apps
+  - auth
+  - autoscaling
+  - cli
+  - node
+  - scheduling
+  - testing
+  text: "The `DRANodeAllocatableResources` feature is promoted to Beta. It is disabled
+    by default in 1.38 and enabled by default when `--min-compatibility-version` is
+    1.38 or later.\n- `Pod.Status.ExtraNodeAllocatableResources` replaces the Alpha
+    `Pod.Status.NodeAllocatableResourceClaimStatuses`, which is removed. Entries are
+    keyed by `containerName` (empty for the pod-level entry) and carry `requests`
+    and `limits`, instead of one entry per ResourceClaim. Pods that used the alpha
+    field must be recreated after upgrading.\n- ResourceSlice `nodeAllocatableResources`
+    supports ephemeral-storage, in addition to cpu, memory and hugepages.\n- The scheduler
+    framework and the DynamicResources, NodeResourcesFit and NodeResourcesBalancedAllocation
+    plugins account for extra node allocatable resources independent of plugin order.\n-
+    ResourceQuota counts extra node allocatable resources in pod usage and charges
+    pods/status updates that add or increase them.\n- The kubelet accounts for extra
+    node allocatable resources in container cgroups, OOM score adjustment, eviction
+    (including ephemeral-storage limits), preemption, eviction messages, pod-level
+    memory.high, the memory limit decrease check and emptyDir size limits.\n- Kubelets
+    with the `DRANodeAllocatableResources` feature gate enabled declare the `DRAExtraNodeAllocatableResources`
+    node feature (renamed from `DRANodeAllocatableResources`). On nodes that do not
+    declare it, the API server rejects ResourceSlices with node allocatable devices,
+    the scheduler does not place pods that use such devices, and the kubelet rejects
+    pods that have extra node allocatable resources. \n- HPA, kubectl describe node
+    and the scheduler's pod resource metrics include extra node allocatable resources.\n\nif
+    the alpha `DRANodeAllocatableResources` feature gate was enabled, recreate pods
+    that use devices with `nodeAllocatableResources` after upgrading. The Alpha pod
+    status field `NodeAllocatableResourceClaimStatuses` is replaced by `ExtraNodeAllocatableResources`."

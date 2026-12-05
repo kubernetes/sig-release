@@ -1,0 +1,22 @@
+pr: 144257
+pr_body: |-
+  Thank you @stlaz for identifying the issue and providing the fix!
+
+
+  /sig storage
+  /kind bug
+
+
+  ```release-note
+  Fix KCM and kubelet crash because of inline vsphere volumes
+  ```
+releasenote:
+  action_required: false
+  author: gnufied
+  do_not_publish: false
+  feature: false
+  kinds:
+  - bug
+  sigs:
+  - storage
+  text: Fix KCM and kubelet crash because of inline vsphere volumes.

@@ -1,0 +1,33 @@
+pr: 143828
+pr_body: "#### What type of PR is this?\n\n/kind cleanup\n\n#### What this PR does
+  / why we need it:\n\nWhen a feature required by a test case was unsupported by an
+  allocator, we used to skip the test. This left the code paths for \"fail allocation\"
+  in those allocators untested. Now we expect different results or error when the
+  feature is disabled and thus check handling of an unsupported scenario.\n\nContains
+  some additional cleanup commits related to this.\n\n#### Which issue(s) this PR
+  is related to:\n\nN/A\n\n#### Special notes for your reviewer:\n\n#### Does this
+  PR introduce a user-facing change?\n```release-note\r\nDRA: when the scheduler's
+  DRA allocator runs with a feature gate disabled, it now rejects or skips objects
+  that use fields of that feature instead of partially honoring them. This matters
+  after a feature gate rollback or with version skew, where ResourceSlices and ResourceClaims
+  can still contain such fields:\r\n- ResourceSlice devices with `skipNodeOperations`
+  are no longer allocated unless DRAOptionalNodeOperations is enabled.\r\n- ResourceClaims
+  with `distinctAttribute` constraints fail allocation unless DRAConsumableCapacity
+  is enabled.\r\n- ResourceSlice devices with `bindsToNode` are skipped unless DRADeviceBindingConditions
+  is enabled.\r\n```\n\n#### AI usage disclosure:\n\nYES: idea was mine, execution
+  by agent"
+releasenote:
+  action_required: false
+  author: pohly
+  do_not_publish: false
+  feature: true
+  kinds:
+  - cleanup
+  - feature
+  sigs:
+  - node
+  text: 'DRA: The scheduler''s allocator no longer partially honors fields of disabled
+    features, which matters after a feature gate rollback or version skew. Devices
+    with `skipNodeOperations` or `bindsToNode` are skipped, and claims with `distinctAttribute`
+    constraints fail allocation, unless DRAOptionalNodeOperations, DRADeviceBindingConditions,
+    or DRAConsumableCapacity, respectively, is enabled.'
