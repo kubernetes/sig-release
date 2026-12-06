@@ -1,6 +1,15 @@
----
 pr: 141894
-pr_body: ''
+pr_body: ""
 releasenote:
-  text: Internal Go struct tags definition change.
+  text: |-
+    Internal Go struct tags definition change.
   do_not_publish: true
+  sigs:
+  - api-machinery
+  - storage
+  - testing
+  kinds:
+  - api-change
+  areas:
+  - test
+  - code-generation

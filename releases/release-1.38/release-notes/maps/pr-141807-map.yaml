@@ -1,0 +1,24 @@
+pr: 141807
+pr_body: ""
+releasenote:
+  text: |-
+    `InPlacePodVerticalScalingMemoryBackedVolumes` graduates to Beta. The diff from Alpha includes:
+    - Support for adding and removing `sizeLimit` field for `emptyDir` volumes with medium `Memory`.
+    - Add memory-backed volumes to the allocation reported by resize events.
+    - A new metric `kubelet_volume_requested_resizes_total` records this specific type of volume resize operations.
+    - Fix the sizeLimit that is recorded in the actuation checkpoint.
+  do_not_publish: false
+  sigs:
+  - apps
+  - autoscaling
+  - instrumentation
+  - node
+  - scheduling
+  - storage
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - kubelet
+

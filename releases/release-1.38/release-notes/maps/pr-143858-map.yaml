@@ -1,0 +1,11 @@
+pr: 143858
+pr_body: ""
+releasenote:
+  text: |-
+    Fix `LimitRanger` admission to evaluate Pod-type `min` and `max` hugepages constraints against pod-level resources (`spec.resources`) when `PodLevelResources` is enabled, instead of the aggregated container values. Pods whose pod-level hugepages exceed `max` are rejected even if their container hugepages are within `max`, and Pods whose pod-level hugepages meet `min` are admitted even if the aggregated container hugepages are below `min`.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - node
+  kinds:
+  - bug

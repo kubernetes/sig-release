@@ -1,0 +1,16 @@
+pr: 143833
+pr_body: ""
+releasenote:
+  text: |-
+    The `ConsistentGetFromCache` feature gate is promoted to Beta by default.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - etcd
+  - node
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - apiserver

@@ -1,6 +1,10 @@
----
 pr: 142395
-pr_body: ''
+pr_body: ""
 releasenote:
-  text: Fixed a regression that never shipped in any release.
+  text: |-
+    Fixed a regression that never shipped in any release.
   do_not_publish: true
+  sigs:
+  - api-machinery
+  kinds:
+  - bug

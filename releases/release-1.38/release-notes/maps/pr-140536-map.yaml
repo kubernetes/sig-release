@@ -1,0 +1,20 @@
+pr: 140536
+pr_body: ""
+releasenote:
+  text: |-
+    The `PodLevelResources` feature is promoted to Generally Available (GA).
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - architecture
+  - autoscaling
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - kubelet
+  - conformance

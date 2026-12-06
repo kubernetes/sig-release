@@ -1,0 +1,14 @@
+pr: 143357
+pr_body: ""
+releasenote:
+  text: |-
+    kube-apiserver: promoted `apiserver_admission_webhook_request_total` to Beta. Added `apiserver_admission_webhook_rejection_total` and `apiserver_admission_webhook_fail_open_total` as Beta replacements for the deprecated `apiserver_admission_webhook_rejection_count` and `apiserver_admission_webhook_fail_open_count` metrics.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - instrumentation
+  kinds:
+  - feature
+  areas:
+  - apiserver
+  - stable-metrics

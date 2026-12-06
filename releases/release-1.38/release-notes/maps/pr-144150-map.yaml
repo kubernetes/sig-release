@@ -1,0 +1,18 @@
+pr: 144150
+pr_body: ""
+releasenote:
+  text: |-
+    The `DRAListTypeAttributes` feature gate graduates to Beta.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - code-generation
+

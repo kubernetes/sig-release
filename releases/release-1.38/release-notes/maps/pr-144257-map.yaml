@@ -1,0 +1,10 @@
+pr: 144257
+pr_body: ""
+releasenote:
+  text: |-
+    Fix KCM and kubelet crash because of inline vsphere volumes.
+  do_not_publish: false
+  sigs:
+  - storage
+  kinds:
+  - bug

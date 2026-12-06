@@ -1,0 +1,11 @@
+pr: 143828
+pr_body: ""
+releasenote:
+  text: |-
+    DRA: The scheduler's allocator no longer partially honors fields of disabled features, which matters after a feature gate rollback or version skew. Devices with `skipNodeOperations` or `bindsToNode` are skipped, and claims with `distinctAttribute` constraints fail allocation, unless DRAOptionalNodeOperations, DRADeviceBindingConditions, or DRAConsumableCapacity, respectively, is enabled.
+  do_not_publish: false
+  sigs:
+  - node
+  kinds:
+  - cleanup
+  - feature

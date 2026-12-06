@@ -1,6 +1,14 @@
----
 pr: 143339
-pr_body: ''
+pr_body: ""
 releasenote:
-  text: Updated Kubernetes to build using Go `v1.27.3`.
+  text: |-
+    Updated Kubernetes to build using Go `v1.27.3`.
   do_not_publish: true
+  sigs:
+  - release
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - release-eng

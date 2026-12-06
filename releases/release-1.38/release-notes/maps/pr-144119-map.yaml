@@ -1,0 +1,10 @@
+pr: 144119
+pr_body: ""
+releasenote:
+  text: |-
+    DRA: Fixes a bug where admin access to partitionable devices could be blocked by exhausted shared counters. Admin access requests skip counter checks and reservations during scheduling, so a running workload no longer prevents admin access. Whether a DRA driver supports admin access, or mixed use of a device by admin and regular workloads, depends on the driver.
+  do_not_publish: false
+  sigs:
+  - node
+  kinds:
+  - bug

@@ -1,0 +1,14 @@
+pr: 143755
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed a bug where, after a kubelet restart a new pod that was created earlier than a running pod could be admitted first, take the resources of the running pod, and cause the running pod to be rejected.
+  do_not_publish: false
+  sigs:
+  - node
+  - testing
+  kinds:
+  - bug
+  areas:
+  - test
+  - kubelet
