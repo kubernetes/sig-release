@@ -10,8 +10,7 @@ releasenote:
     - The kubelet accounts for extra node allocatable resources in container cgroups, OOM score adjustment, eviction (including ephemeral-storage limits), preemption, eviction messages, pod-level memory.high, the memory limit decrease check and emptyDir size limits.
     - Kubelets with the `DRANodeAllocatableResources` feature gate enabled declare the `DRAExtraNodeAllocatableResources` node feature (renamed from `DRANodeAllocatableResources`). On nodes that do not declare it, the API server rejects ResourceSlices with node allocatable devices, the scheduler does not place pods that use such devices, and the kubelet rejects pods that have extra node allocatable resources. 
     - HPA, kubectl describe node and the scheduler's pod resource metrics include extra node allocatable resources.
-
-    if the Alpha `DRANodeAllocatableResources` feature gate was enabled, recreate pods that use devices with `nodeAllocatableResources` after upgrading. The Alpha pod status field `NodeAllocatableResourceClaimStatuses` is replaced by `ExtraNodeAllocatableResources`.
+    - If the Alpha `DRANodeAllocatableResources` feature gate was enabled, recreate pods that use devices with `nodeAllocatableResources` after upgrading. The Alpha pod status field `NodeAllocatableResourceClaimStatuses` is replaced by `ExtraNodeAllocatableResources`.
   do_not_publish: false
   sigs:
   - api-machinery
