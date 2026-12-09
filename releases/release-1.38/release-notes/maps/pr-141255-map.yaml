@@ -1,0 +1,15 @@
+pr: 141255
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed a bug where `kube-scheduler` could terminate when a Pod was deleted and recreated with the same name while the scheduler's watch was disrupted, causing the informer to report the two Pods as a single update event.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - bug
+  areas:
+  - test

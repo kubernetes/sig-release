@@ -1,0 +1,17 @@
+pr: 143779
+pr_body: ""
+releasenote:
+  text: |-
+    Added the Alpha `DRAExtendedResourceCapacity` feature gate. When enabled, a DeviceClass can set `spec.extendedResourceCapacityRequests` so that extended resource requests consume that capacity from shareable DRA devices.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - code-generation

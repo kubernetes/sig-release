@@ -1,0 +1,17 @@
+pr: 143536
+pr_body: ""
+releasenote:
+  text: |-
+    Changed the Job controller to set the `SchedulingBlocked` condition and create no new pods when a Job's Workload or PodGroup is missing or invalid, until the problem is fixed. Existing pods continue to be tracked.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - scheduling
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - code-generation

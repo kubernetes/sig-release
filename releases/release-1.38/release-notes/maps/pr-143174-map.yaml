@@ -1,0 +1,12 @@
+pr: 143174
+pr_body: ""
+releasenote:
+  text: |-
+    Changed `kubelet` to surface in-place Pod resize requests that exceed total node allocatable as `Infeasible` instead of `Deferred`. Such resizes are automatically retried when `Node.Status.Allocatable` increases, enabling recovery when the node is later expanded.
+  do_not_publish: false
+  sigs:
+  - node
+  kinds:
+  - feature
+  areas:
+  - kubelet

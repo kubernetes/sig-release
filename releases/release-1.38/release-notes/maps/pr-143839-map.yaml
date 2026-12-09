@@ -1,0 +1,10 @@
+pr: 143839
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed a memory leak in `Reflector` in `client-go` when the `WatchListClient` feature is enabled. The watcher that served the initial watch-list stream, including decode buffers sized for the largest object, stayed reachable for the lifetime of the informer.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  kinds:
+  - bug

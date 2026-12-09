@@ -1,0 +1,31 @@
+pr: 113883
+pr_body: ""
+releasenote:
+  text: |-
+    Changed `kubelet` to honor a shorter grace period specified in a subsequent Pod deletion request.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - auth
+  - cloud-provider
+  - network
+  - node
+  - scheduling
+  - storage
+  - testing
+  kinds:
+  - bug
+  - api-change
+  - regression
+  areas:
+  - test
+  - kubelet
+  - kube-proxy
+  - apiserver
+  - cloudprovider
+  - provider/gcp
+  - code-generation
+  - ipvs
+  - e2e-test-framework
+  - network-policy

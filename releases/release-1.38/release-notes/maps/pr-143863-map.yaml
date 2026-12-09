@@ -1,0 +1,11 @@
+pr: 143863
+pr_body: ""
+releasenote:
+  text: |-
+    Added validation that the Job delegation annotations (`scheduling.k8s.io/workload-name`, `scheduling.k8s.io/group-template-name`, `scheduling.k8s.io/parent-compositepodgroup`) are immutable after the Job is created.
+  do_not_publish: false
+  sigs:
+  - apps
+  - scheduling
+  kinds:
+  - feature

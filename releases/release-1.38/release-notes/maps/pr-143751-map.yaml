@@ -1,0 +1,10 @@
+pr: 143751
+pr_body: ""
+releasenote:
+  text: |-
+    Added `PreemptionManager` to `kube-scheduler` to allow customizing the preemption behavior of existing preemption plugins.
+  do_not_publish: false
+  sigs:
+  - scheduling
+  kinds:
+  - feature

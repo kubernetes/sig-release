@@ -1,0 +1,13 @@
+pr: 144232
+pr_body: ""
+releasenote:
+  text: |-
+    Added the Alpha metric `kubelet_pod_requested_resizes_total` to track requested in-place pod-level resource resizes. Extended the Alpha metrics `kubelet_pod_resize_duration_milliseconds` and `kubelet_pod_infeasible_resizes_total` with `container_resources` and `pod_resources` boolean labels.
+  do_not_publish: false
+  sigs:
+  - instrumentation
+  - node
+  kinds:
+  - feature
+  areas:
+  - kubelet

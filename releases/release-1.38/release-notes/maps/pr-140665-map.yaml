@@ -1,0 +1,33 @@
+pr: 140665
+pr_body: ""
+releasenote:
+  text: |-
+    Added `component-helpers/auth/admission` library code for webhooks to use to validate tokens from `kube-apiserver` and aggregated API servers for the purpose of authentication to the webhook itself.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - architecture
+  - auth
+  - cli
+  - cloud-provider
+  - cluster-lifecycle
+  - instrumentation
+  - network
+  - node
+  - release
+  - scheduling
+  - storage
+  - testing
+  kinds:
+  - api-change
+  areas:
+  - test
+  - kubelet
+  - kube-proxy
+  - apiserver
+  - kubectl
+  - cloudprovider
+  - release-eng
+  - code-generation
+  - dependency

@@ -1,0 +1,10 @@
+pr: 143073
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed a socket leak when a SPDY upgrade fails (for example, `kubectl exec` into a non-running container), which left connections in `CLOSE_WAIT` on `kube-apiserver`.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  kinds:
+  - bug

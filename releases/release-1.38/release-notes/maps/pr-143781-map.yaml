@@ -1,0 +1,12 @@
+pr: 143781
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed a spurious "Missing actuated resource record" error log in `kubelet` when setting pod-level resources via in-place resize on a pod created without pod-level resources.
+  do_not_publish: false
+  sigs:
+  - node
+  kinds:
+  - bug
+  areas:
+  - kubelet

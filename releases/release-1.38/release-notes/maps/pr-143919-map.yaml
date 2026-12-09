@@ -1,0 +1,14 @@
+pr: 143919
+pr_body: ""
+releasenote:
+  text: |-
+    Changed `kubelet` admission to reject in-place pod updates that require unsupported `NodeDeclaredFeatures` during resource allocation, rather than only emitting a `FailedNodeDeclaredFeaturesCheck` warning event.
+  do_not_publish: false
+  sigs:
+  - autoscaling
+  - node
+  - scheduling
+  kinds:
+  - cleanup
+  areas:
+  - kubelet

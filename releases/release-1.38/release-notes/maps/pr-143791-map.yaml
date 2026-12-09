@@ -1,0 +1,13 @@
+pr: 143791
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed a bug in `kube-scheduler` where stale `.status.nominatedNodeName` was not cleared for unscheduled or unplaced PodGroup pods when PodGroup preemption failed or only partially placed the group.
+  do_not_publish: false
+  sigs:
+  - scheduling
+  - testing
+  kinds:
+  - bug
+  areas:
+  - test

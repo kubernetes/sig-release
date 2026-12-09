@@ -1,0 +1,14 @@
+pr: 144186
+pr_body: ""
+releasenote:
+  text: |-
+    Added the Alpha `--storage-compression-config` flag to `kube-apiserver` (KEP-6264). It points at a StorageCompressionConfiguration file that selects resources to compress before they're stored in etcd. Compressing anything requires `--min-compatibility-version` 1.38 or later.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - apiserver

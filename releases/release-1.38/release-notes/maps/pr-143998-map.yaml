@@ -1,0 +1,15 @@
+pr: 143998
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed validation for `PodLevelResources` to ensure individual init container resource limits do not exceed pod-level resource limits (gated by `PodLevelResourcesFixInitContainerLimits`, enabled by default).
+  do_not_publish: false
+  sigs:
+  - apps
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - bug
+  areas:
+  - test

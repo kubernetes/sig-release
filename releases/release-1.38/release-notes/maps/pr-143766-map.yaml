@@ -1,0 +1,19 @@
+pr: 143766
+pr_body: ""
+releasenote:
+  text: |-
+    Changed the namespace controller in `kube-controller-manager` to pause while the controller manager is not the leader and resume when it recovers its lease, when the `LeaderElectionRecovery` feature gate is enabled.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - auth
+  - cloud-provider
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - cloudprovider
+  - code-generation

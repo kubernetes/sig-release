@@ -1,0 +1,10 @@
+pr: 144557
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed a race at `kube-apiserver` startup where the coordinated leader election controller fails to create a lease before the `kube-system` namespace exists, delaying leader election on new clusters.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  kinds:
+  - bug

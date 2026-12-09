@@ -1,0 +1,12 @@
+pr: 142134
+pr_body: ""
+releasenote:
+  text: |-
+    Removed the `RelaxedEnvironmentVariableValidation` feature gate. Relaxed validation of environment variable names is always enabled. Remove this gate from any `--feature-gates` configuration before upgrading.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - node
+  kinds:
+  - cleanup

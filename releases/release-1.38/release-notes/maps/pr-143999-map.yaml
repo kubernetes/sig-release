@@ -1,0 +1,20 @@
+pr: 143999
+pr_body: ""
+releasenote:
+  text: |-
+    Promoted the `InPlacePodLevelResourcesVerticalScaling` feature to GA.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - architecture
+  - autoscaling
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - kubelet
+  - conformance

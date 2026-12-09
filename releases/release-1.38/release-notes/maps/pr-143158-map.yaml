@@ -1,0 +1,32 @@
+pr: 143158
+pr_body: ""
+releasenote:
+  text: |-
+    Promoted `InPlacePodVerticalScalingSchedulerPreemption` to Beta, enabled by default. The scheduler preempts lower-priority pods to make room for higher-priority pods with `Deferred` resizes.
+    Changes since Alpha:
+    - Custom scheduler plugins are skipped during deferred pod resize evaluation unless they opt in via the `RelevancePlugin` (`IsRelevantForPodResize`) interface.
+    - Custom scheduler profiles that override default `Bind` plugins must enable `DeferredPodScheduling` at `Bind` to evaluate deferred pod resizes.
+    - Added a new pod condition type `SchedulerEvaluationCompleted` with reason `DeferredPodResize`, set when the scheduler determines the deferred resize fits on the node.
+    - Removed the Alpha `fwk.UpdatePodScaleUp` ActionType.
+    - Improved handling of race conditions between the scheduler and `kubelet`.
+    - Prevented double preemption across long grace periods and scheduler restarts.
+    - Prevented overpreemption when there are multiple deferred resizing pods on the same node.
+    - Added deferred-resize-specific metrics and events during the scheduling cycle.
+    - Fixed issues where deferred resizes need to be treated individually, rather than as part of a PodGroup.
+    - Added `DeferredPodScheduling` to the list of plugins included by default.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - instrumentation
+  - node
+  - scheduling
+  - storage
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - kubelet
+  - code-generation

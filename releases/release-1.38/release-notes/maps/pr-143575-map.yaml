@@ -1,0 +1,12 @@
+pr: 143575
+pr_body: ""
+releasenote:
+  text: |-
+    Enabled the `DefaultPodSysctls` feature gate by default.
+  do_not_publish: false
+  sigs:
+  - node
+  kinds:
+  - feature
+  areas:
+  - kubelet

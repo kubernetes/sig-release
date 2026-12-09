@@ -1,0 +1,13 @@
+pr: 142545
+pr_body: ""
+releasenote:
+  text: |-
+    Changed topology-aware scheduling in `kube-scheduler` to respect `NominatedNodeName` when the root CompositePodGroup, nested CompositePodGroup objects, and member PodGroup objects select placements.
+  do_not_publish: false
+  sigs:
+  - scheduling
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test

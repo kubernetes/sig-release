@@ -1,0 +1,12 @@
+pr: 143983
+pr_body: ""
+releasenote:
+  text: |-
+    Reverted the GA graduation of `EnvFiles`. The feature remains Beta, enabled by default, and can be disabled through the `EnvFiles` feature gate.
+  do_not_publish: false
+  sigs:
+  - node
+  kinds:
+  - feature
+  areas:
+  - kubelet

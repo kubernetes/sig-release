@@ -1,0 +1,18 @@
+pr: 140084
+pr_body: ""
+releasenote:
+  text: |-
+    Added Alpha support for DRA shared consumable capacity behind the `DRASharedConsumableCapacity` feature gate. ResourceSlice counters can model request-driven shared counter consumption via `valueFrom`, and the DRA scheduler accounts for shared consumable counters across existing allocations.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - code-generation

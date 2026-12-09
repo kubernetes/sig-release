@@ -1,0 +1,12 @@
+pr: 144137
+pr_body: ""
+releasenote:
+  text: |-
+    Changed the `PodResizeInProgress` condition and the `ResizeStarted` event to reflect resizes the `kubelet` is actually actuating. A resize of a container that isn't running no longer produces them, and the `observedGeneration` of the condition is the generation of the resize being actuated.
+  do_not_publish: false
+  sigs:
+  - node
+  kinds:
+  - bug
+  areas:
+  - kubelet

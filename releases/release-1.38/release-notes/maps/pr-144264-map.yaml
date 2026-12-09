@@ -1,0 +1,12 @@
+pr: 144264
+pr_body: ""
+releasenote:
+  text: |-
+    Improved the performance of the experimental DRA allocator for partitionable devices when `DRASharedConsumableCapacity` is disabled.
+  do_not_publish: false
+  sigs:
+  - node
+  kinds:
+  - bug
+  - failing-test
+  - regression

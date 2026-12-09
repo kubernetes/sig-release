@@ -1,0 +1,14 @@
+pr: 140109
+pr_body: ""
+releasenote:
+  text: |-
+    Improved the performance of `matchAttribute` and `distinctAttribute` constraint evaluation in DRA by avoiding repeated list-to-set conversion.
+  do_not_publish: false
+  sigs:
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test

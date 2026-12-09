@@ -1,0 +1,14 @@
+pr: 143456
+pr_body: ""
+releasenote:
+  text: |-
+    Added the Alpha `DRAPreemption` feature gate for `kube-scheduler`. When enabled, the scheduler can preempt lower-priority pods that use exclusively allocated node-local devices in pod-owned ResourceClaims (for example, from a ResourceClaimTemplate), and holds the freed devices for the preemptor until it gets scheduled.
+  do_not_publish: false
+  sigs:
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test

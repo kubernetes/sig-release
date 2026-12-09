@@ -1,0 +1,16 @@
+pr: 144195
+pr_body: ""
+releasenote:
+  text: |-
+    Promoted `WatchList` and `WatchListClient` to GA. Both feature gates are now locked enabled at the default emulation version.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - scheduling
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - apiserver

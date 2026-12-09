@@ -1,0 +1,16 @@
+pr: 144030
+pr_body: ""
+releasenote:
+  text: |-
+    Changed the `kubelet` resource metrics `node_memory_working_set_bytes`, `pod_memory_working_set_bytes`, and `container_memory_working_set_bytes` on Windows to report committed memory instead of working set. Metric names and non-Windows behavior are unchanged. Metrics are omitted when committed-memory statistics are unavailable.
+
+    Windows memory readings, including those consumed through `metrics-server` and `kubectl top`, may increase after upgrading without a workload change. Review affected dashboards, alert thresholds, and memory-based autoscaling configurations.
+  do_not_publish: false
+  sigs:
+  - instrumentation
+  - node
+  kinds:
+  - bug
+  areas:
+  - kubelet
+  - stable-metrics

@@ -1,0 +1,13 @@
+pr: 143827
+pr_body: ""
+releasenote:
+  text: |-
+    Changed `kubelet` to report `kubelet_runtime_operations_errors_total` with a value of 0 for each operation type after its first call, instead of being absent until the first error.
+  do_not_publish: false
+  sigs:
+  - instrumentation
+  - node
+  kinds:
+  - bug
+  areas:
+  - kubelet

@@ -1,0 +1,14 @@
+pr: 143923
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed metadata-only updates of ResourceClaims and ResourceClaimTemplates with opaque parameter JSON that differs only by supported formatting or encoding normalization failing with "spec: field is immutable". Stored parameter bytes are preserved.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - node
+  - testing
+  kinds:
+  - bug
+  areas:
+  - test

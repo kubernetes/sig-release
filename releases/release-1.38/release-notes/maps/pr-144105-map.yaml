@@ -1,0 +1,12 @@
+pr: 144105
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed a regression in default `v1.37` and later configurations when `NativeHistograms` is enabled where histograms defined without explicit `Buckets` (such as the `kubelet` metric `prober_probe_duration_seconds`) omitted default classic histogram buckets (`0.005` to `10`) and exposed only `le="+Inf"`.
+  do_not_publish: false
+  sigs:
+  - architecture
+  - instrumentation
+  kinds:
+  - bug
+  - regression

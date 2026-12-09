@@ -1,0 +1,12 @@
+pr: 143991
+pr_body: ""
+releasenote:
+  text: |-
+    Changed `cloud-controller-manager` to fail at startup when `--concurrent-service-syncs` is lower than 1. Before, 0 silently stopped LoadBalancer Service reconciliation and a negative value made the service controller panic.
+  do_not_publish: false
+  sigs:
+  - cloud-provider
+  kinds:
+  - bug
+  areas:
+  - cloudprovider

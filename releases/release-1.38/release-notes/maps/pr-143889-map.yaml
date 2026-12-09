@@ -1,0 +1,13 @@
+pr: 143889
+pr_body: ""
+releasenote:
+  text: |-
+    Enabled the `GRPCContainerProbeTLS` feature gate by default, allowing gRPC probes to use TLS through the probe's `mode: TLS` field.
+  do_not_publish: false
+  sigs:
+  - node
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test

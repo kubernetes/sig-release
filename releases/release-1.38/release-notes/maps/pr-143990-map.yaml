@@ -1,0 +1,19 @@
+pr: 143990
+pr_body: ""
+releasenote:
+  text: |-
+    Changed the `k8s.io/cri-api`, `k8s.io/cri-streaming`, `k8s.io/streaming`, `k8s.io/externaljwt`, `k8s.io/kms`, `k8s.io/ktesting` and `k8s.io/mount-utils` modules to require Go 1.26 instead of Go 1.27.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - architecture
+  - auth
+  - node
+  - release
+  - storage
+  - testing
+  kinds:
+  - feature
+  areas:
+  - kubelet
+  - code-organization

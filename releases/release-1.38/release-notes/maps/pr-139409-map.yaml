@@ -1,0 +1,22 @@
+pr: 139409
+pr_body: ""
+releasenote:
+  text: |-
+    Added a new signer, `kubernetes.io/service-serving`, to the platform. This signer can be used to automatically sign serving certificates for Pods. A pod can request its own FQDN to be added to the certificate's DNS SAN, or it can refer to service(s) whose FQDNs are used as certificate DNS SANs, or both.
+
+    This is useful for components that can benefit from broad in-cluster serving trust, like webhooks and APIServices.
+
+    The `KubeServingCertificatesSigner` feature gate controls this feature.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - auth
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - apiserver
+  - code-generation

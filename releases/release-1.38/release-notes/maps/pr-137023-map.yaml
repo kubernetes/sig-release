@@ -1,0 +1,23 @@
+pr: 137023
+pr_body: ""
+releasenote:
+  text: |-
+    Added per-container Linux ulimits to the CRI v1 API, along with a runtime capability flag for reporting support.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - auth
+  - autoscaling
+  - node
+  - scheduling
+  - storage
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - kubelet
+  - code-generation
+  - dependency

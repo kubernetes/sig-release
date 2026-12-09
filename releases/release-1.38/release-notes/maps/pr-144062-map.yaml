@@ -1,0 +1,10 @@
+pr: 144062
+pr_body: ""
+releasenote:
+  text: |-
+    Promoted the `CRIListStreaming` feature gate to Beta, enabled by default.
+  do_not_publish: false
+  sigs:
+  - node
+  kinds:
+  - feature

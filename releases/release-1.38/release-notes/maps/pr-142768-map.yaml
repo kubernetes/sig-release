@@ -1,0 +1,32 @@
+pr: 142768
+pr_body: ""
+releasenote:
+  text: |-
+    Promoted the `DRANodeAllocatableResources` feature to Beta. It is disabled by default in `v1.38` and enabled by default when `--min-compatibility-version` is `1.38` or later.
+    - `Pod.Status.ExtraNodeAllocatableResources` replaces the Alpha `Pod.Status.NodeAllocatableResourceClaimStatuses`, which is removed. Entries are keyed by `containerName` (empty for the pod-level entry) and carry `requests` and `limits`, instead of one entry per ResourceClaim. Pods that used the Alpha field must be recreated after upgrading.
+    - ResourceSlice `nodeAllocatableResources` supports ephemeral-storage, in addition to cpu, memory and hugepages.
+    - The scheduler framework and the DynamicResources, NodeResourcesFit and NodeResourcesBalancedAllocation plugins account for extra node allocatable resources independent of plugin order.
+    - ResourceQuota counts extra node allocatable resources in pod usage and charges pods/status updates that add or increase them.
+    - The `kubelet` accounts for extra node allocatable resources in container cgroups, OOM score adjustment, eviction (including ephemeral-storage limits), preemption, eviction messages, pod-level memory.high, the memory limit decrease check and emptyDir size limits.
+    - Kubelets with the `DRANodeAllocatableResources` feature gate enabled declare the `DRAExtraNodeAllocatableResources` node feature (renamed from `DRANodeAllocatableResources`). On nodes that do not declare it, the API server rejects ResourceSlices with node allocatable devices, the scheduler does not place pods that use such devices, and the `kubelet` rejects pods that have extra node allocatable resources.
+    - HPA, `kubectl describe node` and the scheduler's pod resource metrics include extra node allocatable resources.
+    - If the Alpha `DRANodeAllocatableResources` feature gate was enabled, recreate pods that use devices with `nodeAllocatableResources` after upgrading. The Alpha pod status field `NodeAllocatableResourceClaimStatuses` is replaced by `ExtraNodeAllocatableResources`.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - auth
+  - autoscaling
+  - cli
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - kubelet
+  - apiserver
+  - kubectl
+  - code-generation

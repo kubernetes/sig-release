@@ -1,0 +1,12 @@
+pr: 144304
+pr_body: ""
+releasenote:
+  text: |-
+    Updated the `kube-cross` and `go-runner` build images to Go `v1.27.4` and `distroless-iptables` to `v0.11.3`.
+  do_not_publish: false
+  sigs:
+  - release
+  kinds:
+  - dependency
+  areas:
+  - release-eng

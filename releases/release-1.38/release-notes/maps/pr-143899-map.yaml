@@ -1,0 +1,17 @@
+pr: 143899
+pr_body: ""
+releasenote:
+  text: |-
+    Enabled the `H2CContainerProbe` feature gate by default, allowing HTTP probes to use HTTP/2 cleartext (h2c) through the probe's `protocol: HTTP2` field.
+  do_not_publish: false
+  sigs:
+  - apps
+  - instrumentation
+  - node
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - kubelet
+  - stable-metrics

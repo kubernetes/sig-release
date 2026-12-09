@@ -1,0 +1,16 @@
+pr: 141705
+pr_body: ""
+releasenote:
+  text: |-
+    Changed the structured DRA allocator to treat ResourceSlices with negative counter values as invalid instead of over-committing the counter set.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - node
+  - testing
+  kinds:
+  - bug
+  - api-change
+  areas:
+  - test
+  - code-generation

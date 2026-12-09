@@ -1,0 +1,25 @@
+pr: 142515
+pr_body: ""
+releasenote:
+  text: |-
+    Changed `kubelet` to pull seccomp profiles of type OCI through the container runtime before starting a pod, fail pods whose profile the runtime rejects, and remove pulled profiles that no pod uses, when the Alpha `SecurityProfileOCI` feature gate is enabled. Added the `kubelet_security_profile_pull_duration_seconds` metric, labeled with the result of the pull.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - apps
+  - autoscaling
+  - cli
+  - instrumentation
+  - node
+  - scheduling
+  - testing
+  - windows
+  kinds:
+  - api-change
+  - feature
+  areas:
+  - test
+  - kubelet
+  - kubectl
+  - code-generation
+  - dependency

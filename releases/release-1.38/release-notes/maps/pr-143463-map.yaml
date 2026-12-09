@@ -1,0 +1,10 @@
+pr: 143463
+pr_body: ""
+releasenote:
+  text: |-
+    Changed `kube-scheduler` to log an error at startup for each enabled PostFilter plugin that is not enabled at `PodGroupPostFilter` (for example, because it does not implement `PodGroupPostFilterPlugin`), when the `GenericWorkload` feature gate is enabled. Such plugins are not run for pods scheduled as part of a PodGroup.
+  do_not_publish: false
+  sigs:
+  - scheduling
+  kinds:
+  - feature
