@@ -23,7 +23,7 @@ Legend:
   - When master is feature-complete for X.Y, we will cut the release-X.Y
     branch 2 weeks prior to the desired X.Y.0 date and cherrypick only PRs essential
     to X.Y.
-  - This cut will be marked as X.Y.0-rc.0, and master will be revved to X.Y+1.0-alpha.0.
+  - This cut will be marked as X.Y.0-rc.0.
   - If we're not satisfied with X.Y.0-rc.0, we'll release other rc releases,
     (X.Y.0-rc.W | W > 0) as necessary.
 - X.Y.0 (Branch: release-X.Y)
