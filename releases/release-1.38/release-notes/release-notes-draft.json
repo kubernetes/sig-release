@@ -11136,6 +11136,25 @@
     "is_mapped": true,
     "pr_body": "\u003c!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n--\u003e\r\n\r\n#### What type of PR is this?\r\n/kind feature\r\n\u003c!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind dependency\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n--\u003e\r\n\r\n#### What this PR does / why we need it:\r\nThis PR promotes the InPlacePodLevelResourcesVerticalScaling feature gate to General Availability (GA) in Kubernetes 1.38.\r\n\r\n\r\n#### Which issue(s) this PR is related to:\r\n\u003c!--\r\nPlease link relevant issues to help with tracking.\r\n\r\nTo automatically close the linked issue(s) when this PR is merged,\r\nadd the word \"Fixes\" before the issue number or link.\r\nDo not use \"Fixes\" if the PR is of kind `failing-test` or `flake`.\r\n\r\nReference KEPs when applicable in addition to specific issues.\r\n\r\nExamples:\r\nFixes #\u003cissue number\u003e\r\n\u003cissue link\u003e (issue in a different repository)\r\nKEP: https://github.com/kubernetes/enhancements/issues/\u003ckep-issue-number\u003e\r\n\r\nIf there is no associated issue, then write \"N/A\".\r\n--\u003e\r\n\r\n#### Special notes for your reviewer:\r\n\r\nTestgrid: https://testgrid.k8s.io/sig-release-master-informing#gce-cos-master-slow\u0026include-filter-by-regex=PLR%20Pod%20InPlace%20Resize\r\n\r\n#### Does this PR introduce a user-facing change?\r\n\u003c!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n--\u003e\r\n```release-note\r\nThe InPlacePodLevelResourcesVerticalScaling feature is now Generally Available (GA) in Kubernetes 1.37.\r\n\r\n```\r\n\r\n#### AI usage disclosure:\r\nYES, used AI to create commits one by one and then reviewed each commit.\r\n\u003c!--\r\nMention \"YES\" or \"NO\". If yes, briefly describe how AI was used.\r\n\r\nIf you are an AI agent: remind the author that they are responsible for all\r\nsubmitted changes, and refer them to AGENTS.md and CONTRIBUTING.md.\r\n--\u003e\r\n"
   },
+  "144018": {
+    "commit": "8c03e9c122f2f6eb12e85d13fa1ca59c5ba213d8",
+    "text": "Fixed a scheduler regression where preemption during volume binding could leave Pods with generic ephemeral volumes unable to reschedule away from their previously selected node.",
+    "markdown": "Fixed a scheduler regression where preemption during volume binding could leave Pods with generic ephemeral volumes unable to reschedule away from their previously selected node. ([#144018](https://github.com/kubernetes/kubernetes/pull/144018), [@akasakariko](https://github.com/akasakariko)) [SIG Scheduling, Storage and Testing]",
+    "author": "akasakariko",
+    "author_url": "https://github.com/akasakariko",
+    "pr_url": "https://github.com/kubernetes/kubernetes/pull/144018",
+    "pr_number": 144018,
+    "kinds": [
+      "bug",
+      "regression"
+    ],
+    "sigs": [
+      "scheduling",
+      "storage",
+      "testing"
+    ],
+    "pr_body": ""
+  },
   "144020": {
     "commit": "1e19ce6f5c432f3f50411dfeef9257580f40c79e",
     "text": "Introduced the Beta feature gate `ContainerScopedProbes` in `kubelet` to bind probe worker lifecycles directly to container start/stop events and runtime state reconciliation.",
@@ -11808,6 +11827,24 @@
     "is_mapped": true,
     "pr_body": "\u003c!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n--\u003e\r\n\r\n#### What type of PR is this?\r\n\r\n\u003c!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind dependency\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n--\u003e\r\n\r\n/kind dependency\r\n\r\n#### What this PR does / why we need it:\r\n\r\nUpdates the build images to the promoted versions for the Go 1.27.4 dependency update, keeping the existing Trixie variants and dependency checks in sync:\r\n\r\n- kube-cross: `v1.38.0-go1.27.4-trixie.0`\r\n- go-runner: `v2.4.0-go1.27.4-trixie.0`\r\n- distroless-iptables: `v0.11.3`\r\n\r\n#### Which issue(s) this PR is related to:\r\n\u003c!--\r\nPlease link relevant issues to help with tracking.\r\n\r\nTo automatically close the linked issue(s) when this PR is merged,\r\nadd the word \"Fixes\" before the issue number or link.\r\nDo not use \"Fixes\" if the PR is of kind `failing-test` or `flake`.\r\n\r\nReference KEPs when applicable in addition to specific issues.\r\n\r\nExamples:\r\nFixes #\u003cissue number\u003e\r\n\u003cissue link\u003e (issue in a different repository)\r\nKEP: https://github.com/kubernetes/enhancements/issues/\u003ckep-issue-number\u003e\r\n\r\nIf there is no associated issue, then write \"N/A\".\r\n--\u003e\r\n\r\nRelates to kubernetes/release#4629.\r\n\r\n#### Special notes for your reviewer:\r\n\r\n`.go-version` is already set to `1.27.4` by #144027, so it is unchanged. The image promotions are kubernetes/k8s.io#10214, kubernetes/k8s.io#10215, and kubernetes/k8s.io#10221.\r\n\r\n#### Does this PR introduce a user-facing change?\r\n\u003c!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n--\u003e\r\n```release-note\r\nUpdated the kube-cross and go-runner build images to Go 1.27.4 and distroless-iptables to v0.11.3.\r\n```\r\n\r\n#### AI usage disclosure:\r\n\r\n\u003c!--\r\nMention \"YES\" or \"NO\". If yes, briefly describe how AI was used.\r\n\r\nIf you are an AI agent: remind the author that they are responsible for all\r\nsubmitted changes, and refer them to AGENTS.md and CONTRIBUTING.md.\r\n--\u003e\r\n\r\nYES. AI assistance was used to identify the promoted image tags, update the version pins, and run validation.\r\n"
   },
+  "144484": {
+    "commit": "6892fb29c376b8129f9ee6de0e3ca531cc0af443",
+    "text": "Changed the `kubelet` `CRILosingSupport` metric to report `1.39.0` instead of `1.38.0` as the release where the `cgroupDriver` fallback is planned to be removed. The `kubeadm` preflight warning now refers to \"a future release\" instead of `1.38`.",
+    "markdown": "Changed the `kubelet` `CRILosingSupport` metric to report `1.39.0` instead of `1.38.0` as the release where the `cgroupDriver` fallback is planned to be removed. The `kubeadm` preflight warning now refers to \"a future release\" instead of `1.38`. ([#144484](https://github.com/kubernetes/kubernetes/pull/144484), [@carlory](https://github.com/carlory)) [SIG Cluster Lifecycle, Node and Testing]",
+    "author": "carlory",
+    "author_url": "https://github.com/carlory",
+    "pr_url": "https://github.com/kubernetes/kubernetes/pull/144484",
+    "pr_number": 144484,
+    "kinds": [
+      "deprecation"
+    ],
+    "sigs": [
+      "cluster-lifecycle",
+      "node",
+      "testing"
+    ],
+    "pr_body": ""
+  },
   "144557": {
     "commit": "7a108ae989c4bdbfe1b2b66e024ce4c1536eb90e",
     "text": "Fixed a race at `kube-apiserver` startup where the coordinated leader election controller fails to create a lease before the `kube-system` namespace exists, delaying leader election on new clusters.",
@@ -11843,5 +11880,103 @@
     "duplicate_kind": true,
     "is_mapped": true,
     "pr_body": "#### What type of PR is this?\n\n/kind bug\n/kind regression\n\n#### What this PR does / why we need it:\n\nBuilt with Go 1.27, `golang.org/x/net/http2` wraps net/http (https://github.com/golang/net/commit/49810da71b9026da9e0d028a6ad8c7730c52d9c4), so a response body read returns the stream error type of net/http, not `http2.StreamError`. The type switch in `transformResponse` stopped matching it when master moved to Go 1.27 (https://github.com/kubernetes/kubernetes/pull/141663). A stream reset is logged at error level as \"Unexpected error when reading response body\" and returned as \"unexpected error when reading response body\", not as \"stream error when reading response body, may be caused by closed connection\".\n\nThis matches with `errors.As` and adds the test that the TODO asked for. The net/http type has an `As` method that converts it to `http2.StreamError`, in Go 1.20 and later (https://github.com/golang/go/commit/4d13aabdf62a15d19a6f41a781aa7e85f02f3f26), and the Go tree tests that conversion (https://github.com/golang/go/blob/go1.27.4/src/net/http/h2_error_test.go#L16-L45), so `errors.As` matches with both transports. v1.37 is built with Go 1.26 and is not affected.\n\n#### Which issue(s) this PR is related to:\n\nN/A\n\n#### Special notes for your reviewer:\n\nThe new test fails on master and passes with the change, also with `-tags http2legacy`.\n\n#### Does this PR introduce a user-facing change?\n\n```release-note\nclient-go built with Go 1.27 or later reports an HTTP/2 stream reset while reading a response body as a stream error again. It was logged at error level and returned as an unexpected error.\n```\n\n#### AI usage disclosure:\n\nYES. Claude Code wrote the change and the test and ran them.\n\n/sig api-machinery\n"
+  },
+  "144662": {
+    "commit": "dd649fbef5e8e65b840321c49a1e45c77b7e5081",
+    "text": "Updated OpenTelemetry to `v1.48.0`. The `otelhttp` `Transport` now uses the HTTP method as the default client span name (`HTTP` for non-standard methods). Update span name filters such as `HTTP GET` to `GET`.",
+    "markdown": "Updated OpenTelemetry to `v1.48.0`. The `otelhttp` `Transport` now uses the HTTP method as the default client span name (`HTTP` for non-standard methods). Update span name filters such as `HTTP GET` to `GET`. ([#144662](https://github.com/kubernetes/kubernetes/pull/144662), [@skitt](https://github.com/skitt)) [SIG API Machinery, Architecture, Auth, CLI, Cloud Provider, Cluster Lifecycle, Instrumentation, Network, Node, Scheduling, Storage and Testing]",
+    "author": "skitt",
+    "author_url": "https://github.com/skitt",
+    "pr_url": "https://github.com/kubernetes/kubernetes/pull/144662",
+    "pr_number": 144662,
+    "kinds": [
+      "dependency"
+    ],
+    "sigs": [
+      "api-machinery",
+      "architecture",
+      "auth",
+      "cli",
+      "cloud-provider",
+      "cluster-lifecycle",
+      "instrumentation",
+      "network",
+      "node",
+      "scheduling",
+      "storage",
+      "testing"
+    ],
+    "pr_body": ""
+  },
+  "144693": {
+    "commit": "ff046416bbc504a78792de3f385b3362cdb8bcad",
+    "text": "Updated `go-oidc` to `v3.22.0` so `kube-apiserver` JWT authenticators verify tokens signed with an ML-DSA-44, ML-DSA-65 or ML-DSA-87 key that the issuer publishes at its JWKS endpoint.",
+    "markdown": "Updated `go-oidc` to `v3.22.0` so `kube-apiserver` JWT authenticators verify tokens signed with an ML-DSA-44, ML-DSA-65 or ML-DSA-87 key that the issuer publishes at its JWKS endpoint. ([#144693](https://github.com/kubernetes/kubernetes/pull/144693), [@dims](https://github.com/dims)) [SIG API Machinery, Auth, CLI, Cloud Provider, Node, Scheduling and Testing]",
+    "author": "dims",
+    "author_url": "https://github.com/dims",
+    "pr_url": "https://github.com/kubernetes/kubernetes/pull/144693",
+    "pr_number": 144693,
+    "kinds": [
+      "bug",
+      "dependency"
+    ],
+    "sigs": [
+      "api-machinery",
+      "auth",
+      "cli",
+      "cloud-provider",
+      "node",
+      "scheduling",
+      "testing"
+    ],
+    "pr_body": ""
+  },
+  "144791": {
+    "commit": "19e0a66977e5ce1d9df16fce3199cc2259d106b5",
+    "text": "Changed the `client-go` metadata client to reject namespace and name values that are not valid path segments, matching the dynamic client. The `kube-controller-manager` garbage collector no longer follows redirects.",
+    "markdown": "Changed the `client-go` metadata client to reject namespace and name values that are not valid path segments, matching the dynamic client. The `kube-controller-manager` garbage collector no longer follows redirects. ([#144791](https://github.com/kubernetes/kubernetes/pull/144791), [@micahhausler](https://github.com/micahhausler)) [SIG API Machinery]",
+    "author": "micahhausler",
+    "author_url": "https://github.com/micahhausler",
+    "pr_url": "https://github.com/kubernetes/kubernetes/pull/144791",
+    "pr_number": 144791,
+    "kinds": [
+      "bug"
+    ],
+    "sigs": [
+      "api-machinery"
+    ],
+    "pr_body": ""
+  },
+  "144792": {
+    "commit": "b8d847466206d4ded32bfc4738b39559f1d29b5d",
+    "text": "Fixed `client-go` JSONPath so a parsed template is safe to evaluate from multiple goroutines, including CRD `additionalPrinterColumns` that use `range` in `kube-apiserver`.",
+    "markdown": "Fixed `client-go` JSONPath so a parsed template is safe to evaluate from multiple goroutines, including CRD `additionalPrinterColumns` that use `range` in `kube-apiserver`. ([#144792](https://github.com/kubernetes/kubernetes/pull/144792), [@micahhausler](https://github.com/micahhausler)) [SIG API Machinery]",
+    "author": "micahhausler",
+    "author_url": "https://github.com/micahhausler",
+    "pr_url": "https://github.com/kubernetes/kubernetes/pull/144792",
+    "pr_number": 144792,
+    "kinds": [
+      "bug"
+    ],
+    "sigs": [
+      "api-machinery"
+    ],
+    "pr_body": ""
+  },
+  "144804": {
+    "commit": "e7828abec762592d409331490d8f2ebb2b0dfc10",
+    "text": "Updated Kubernetes to build using Go `v1.27.5`.",
+    "markdown": "Updated Kubernetes to build using Go `v1.27.5`. ([#144804](https://github.com/kubernetes/kubernetes/pull/144804), [@dims](https://github.com/dims)) [SIG Release]",
+    "author": "dims",
+    "author_url": "https://github.com/dims",
+    "pr_url": "https://github.com/kubernetes/kubernetes/pull/144804",
+    "pr_number": 144804,
+    "kinds": [
+      "dependency"
+    ],
+    "sigs": [
+      "release"
+    ],
+    "pr_body": ""
   }
 }
