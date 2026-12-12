@@ -8,7 +8,7 @@ releasenote:
   - release
   - testing
   kinds:
-  - feature
+  - dependency
   areas:
   - test
   - release-eng

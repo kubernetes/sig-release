@@ -1,0 +1,13 @@
+pr: 143775
+pr_body: ""
+releasenote:
+  text: |-
+    Graduated the `DRAOptionalNodeOperations` feature gate to Beta (enabled by default), allowing DRA drivers to skip node-local `NodePrepareResources` and/or `NodeUnprepareResources` gRPC calls using `skipNodeOperations` in `ResourceSlice`.
+  sigs:
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test

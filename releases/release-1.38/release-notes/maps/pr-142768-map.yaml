@@ -23,7 +23,6 @@ releasenote:
   - testing
   kinds:
   - api-change
-  - feature
   areas:
   - test
   - kubelet
