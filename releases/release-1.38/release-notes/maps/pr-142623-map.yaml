@@ -2,7 +2,7 @@ pr: 142623
 pr_body: ""
 releasenote:
   text: |-
-    Fixed a race condition in `kube-scheduler` async preemption where a preemptor Pod could remain stuck in the unschedulable queue if its last victim Pod was already deleted before the preemption API call executed. The `preemption.Executor.PreemptPod` function in `pkg/scheduler/framework/preemption` now returns `true` only when the API server deletes a bound victim, and `false` when the victim was preempted only in scheduler memory or was already deleted.
+    Fixed a race condition in `kube-scheduler` async preemption where a preemptor Pod could remain stuck in the unschedulable queue if its last victim Pod was already deleted before the preemption API call executed. The `preemption.Executor.PreemptPod` function in `pkg/scheduler/framework/preemption` returns `true` only when the API server deletes a bound victim, and `false` when the victim was preempted only in scheduler memory or was already deleted.
   do_not_publish: false
   sigs:
   - scheduling

@@ -1,0 +1,13 @@
+pr: 144018
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed a scheduler regression where preemption during volume binding could leave Pods with generic ephemeral volumes unable to reschedule away from their previously selected node.
+  do_not_publish: false
+  sigs:
+  - scheduling
+  - storage
+  - testing
+  kinds:
+  - bug
+  - regression

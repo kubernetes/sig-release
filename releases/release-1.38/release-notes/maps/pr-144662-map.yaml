@@ -1,0 +1,21 @@
+pr: 144662
+pr_body: ""
+releasenote:
+  text: |-
+    Updated OpenTelemetry to `v1.48.0`. The `otelhttp` `Transport` now uses the HTTP method as the default client span name (`HTTP` for non-standard methods). Update span name filters such as `HTTP GET` to `GET`.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - architecture
+  - auth
+  - cli
+  - cloud-provider
+  - cluster-lifecycle
+  - instrumentation
+  - network
+  - node
+  - scheduling
+  - storage
+  - testing
+  kinds:
+  - dependency

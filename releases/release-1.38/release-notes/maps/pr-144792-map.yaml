@@ -1,0 +1,10 @@
+pr: 144792
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed `client-go` JSONPath so a parsed template is safe to evaluate from multiple goroutines, including CRD `additionalPrinterColumns` that use `range` in `kube-apiserver`.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  kinds:
+  - bug
