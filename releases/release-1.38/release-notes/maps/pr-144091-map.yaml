@@ -1,0 +1,11 @@
+pr: 144091
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed in-place resize of memory-backed emptyDir volumes on Linux kernels that mount tmpfs with noswap but reject a remount without it (kernels 6.4 up to 6.12.59 and 6.6.117).
+  do_not_publish: false
+  sigs:
+  - node
+  - storage
+  kinds:
+  - bug

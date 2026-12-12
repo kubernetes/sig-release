@@ -3,6 +3,7 @@ pr_body: ""
 releasenote:
   text: |-
     Added the Alpha `ConsistentGetFromCache` feature gate. When enabled, `kube-apiserver` reads the current object from the watch cache instead of from etcd when processing update, patch, and delete requests.
+  do_not_publish: true
   sigs:
   - api-machinery
   - testing

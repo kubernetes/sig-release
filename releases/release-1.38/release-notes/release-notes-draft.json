@@ -593,6 +593,7 @@
       "node"
     ],
     "feature": true,
+    "do_not_publish": true,
     "is_mapped": true,
     "pr_body": "\u003c!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n--\u003e\r\n\r\n\r\n#### What type of PR is this?\r\n/kind feature\r\n\r\n\r\n\u003c!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind dependency\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n--\u003e\r\n\r\n#### What this PR does / why we need it:\r\nThis feature gate has been in beta for two release cycles and no new issues have been reported. It is now ready to be promoted to GA.\r\n\r\n#### Which issue(s) this PR is related to:\r\n\u003c!--\r\nPlease link relevant issues to help with tracking.\r\n\r\nTo automatically close the linked issue(s) when this PR is merged,\r\nadd the word \"Fixes\" before the issue number or link.\r\nDo not use \"Fixes\" if the PR is of kind `failing-test` or `flake`.\r\n\r\nReference KEPs when applicable in addition to specific issues.\r\n\r\nExamples:\r\nFixes #\u003cissue number\u003e\r\n\u003cissue link\u003e (issue in a different repository)\r\nKEP: https://github.com/kubernetes/enhancements/issues/\u003ckep-issue-number\u003e\r\n\r\nIf there is no associated issue, then write \"N/A\".\r\n--\u003e\r\n\r\n#### Special notes for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\n\u003c!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n--\u003e\r\n```release-note\r\nGraduated container _env files_ to GA. The `EnvFiles` feature gate is now locked to enabled.\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n\u003c!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: \u003clink\u003e\r\n- [Usage]: \u003clink\u003e\r\n- [Other doc]: \u003clink\u003e\r\n--\u003e\r\n```docs\r\n- [KEP]: KEP: https://kep.k8s.io/3721\r\n```\r\n"
   },
@@ -1147,6 +1148,7 @@
     ],
     "feature": true,
     "duplicate": true,
+    "action_required": true,
     "is_mapped": true,
     "pr_body": "## What this PR does / why we need it\n\nLocks `DRADeviceTaints` and `DRADeviceTaintRules` feature gates to `true` in 1.38 as part of feature graduation. Both gates will be removed in 1.41.\n\n## Which issue(s) this PR fixes\n\nRelated: #140179\n\n## Type of change\n\n- [x] Feature graduation\n\n## Test plan\n\nNo new tests needed — this is a mechanical feature gate graduation change.\n\n```release-note\nDRADeviceTaints and DRADeviceTaintRules feature gates are now locked to true (GA) in 1.38. Users with these gates explicitly set to false in --feature-gates should remove those entries as they will be ignored. Both gates will be removed in 1.41.\n```"
   },
@@ -1269,7 +1271,7 @@
       "stable-metrics"
     ],
     "kinds": [
-      "api-change"
+      "deprecation"
     ],
     "sigs": [
       "architecture",
@@ -2085,8 +2087,8 @@
   },
   "141057": {
     "commit": "c740dd5245a88739382209f3eecece4ede9679cb",
-    "text": "Fixed StatefulSet scale-down becoming blocked with `podManagementPolicy` set to Parallel when a failed scale-up left desired Pods missing and a ResourceQuota prevented their creation.",
-    "markdown": "Fixed StatefulSet scale-down becoming blocked with `podManagementPolicy` set to Parallel when a failed scale-up left desired Pods missing and a ResourceQuota prevented their creation. ([#141057](https://github.com/kubernetes/kubernetes/pull/141057), [@suii2210](https://github.com/suii2210))",
+    "text": "Fixed StatefulSet scale-down becoming blocked with `podManagementPolicy` set to `Parallel` when a failed scale-up left desired Pods missing and a ResourceQuota prevented their creation.",
+    "markdown": "Fixed StatefulSet scale-down becoming blocked with `podManagementPolicy` set to `Parallel` when a failed scale-up left desired Pods missing and a ResourceQuota prevented their creation. ([#141057](https://github.com/kubernetes/kubernetes/pull/141057), [@suii2210](https://github.com/suii2210))",
     "author": "suii2210",
     "author_url": "https://github.com/suii2210",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/141057",
@@ -3731,7 +3733,7 @@
       "test"
     ],
     "kinds": [
-      "bug"
+      "feature"
     ],
     "sigs": [
       "instrumentation",
@@ -3784,8 +3786,8 @@
   },
   "141741": {
     "commit": "526dda45d8edc2335c8f28b68fc980326e29cc8c",
-    "text": "Removed the `PodSchedulingReadiness` feature gate from `kube-scheduler` and related components as the feature is permanently enabled.",
-    "markdown": "Removed the `PodSchedulingReadiness` feature gate from `kube-scheduler` and related components as the feature is permanently enabled. ([#141741](https://github.com/kubernetes/kubernetes/pull/141741), [@wasylkowski-a](https://github.com/wasylkowski-a)) [SIG Scheduling]",
+    "text": "ACTION REQUIRED: Removed the `PodSchedulingReadiness` feature gate from `kube-scheduler` and related components because the feature is always enabled. Remove this gate from any `--feature-gates` configuration before upgrading.",
+    "markdown": "ACTION REQUIRED: Removed the `PodSchedulingReadiness` feature gate from `kube-scheduler` and related components because the feature is always enabled. Remove this gate from any `--feature-gates` configuration before upgrading. ([#141741](https://github.com/kubernetes/kubernetes/pull/141741), [@wasylkowski-a](https://github.com/wasylkowski-a)) [SIG Scheduling]",
     "author": "wasylkowski-a",
     "author_url": "https://github.com/wasylkowski-a",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/141741",
@@ -4207,8 +4209,8 @@
   },
   "141898": {
     "commit": "43ab8d37b8ed828d39ca6ba7a13271a1afe264bb",
-    "text": "Fixed DRA requests with `allocationMode` set to All failing to schedule when a resource pool on one candidate node was incomplete or invalid. `kube-scheduler` continues trying other nodes instead.",
-    "markdown": "Fixed DRA requests with `allocationMode` set to All failing to schedule when a resource pool on one candidate node was incomplete or invalid. `kube-scheduler` continues trying other nodes instead. ([#141898](https://github.com/kubernetes/kubernetes/pull/141898), [@divyanshuprakas-h](https://github.com/divyanshuprakas-h))",
+    "text": "Fixed DRA requests with `allocationMode` set to `All` failing to schedule when a resource pool on one candidate node was incomplete or invalid. `kube-scheduler` continues trying other nodes instead.",
+    "markdown": "Fixed DRA requests with `allocationMode` set to `All` failing to schedule when a resource pool on one candidate node was incomplete or invalid. `kube-scheduler` continues trying other nodes instead. ([#141898](https://github.com/kubernetes/kubernetes/pull/141898), [@divyanshuprakas-h](https://github.com/divyanshuprakas-h))",
     "author": "divyanshuprakas-h",
     "author_url": "https://github.com/divyanshuprakas-h",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/141898",
@@ -5349,8 +5351,8 @@
   },
   "142226": {
     "commit": "29bcddace9e25a67edfb1024645e48a3eeedc5c8",
-    "text": "Added the `numa-allocation-strategy` Topology Manager policy option. Setting it to `most-allocated` or `least-allocated` makes the Topology Manager break ties between otherwise equally good NUMA affinities according to how\nmuch of each NUMA node is already allocated, packing workloads together or spreading them out respectively. The option requires the`TopologyManagerPolicyAlphaOptions` feature gate and defaults to `none`, which\npreserves the existing behaviour.",
-    "markdown": "Added the `numa-allocation-strategy` Topology Manager policy option. Setting it to `most-allocated` or `least-allocated` makes the Topology Manager break ties between otherwise equally good NUMA affinities according to how\n  much of each NUMA node is already allocated, packing workloads together or spreading them out respectively. The option requires the`TopologyManagerPolicyAlphaOptions` feature gate and defaults to `none`, which\n  preserves the existing behaviour. ([#142226](https://github.com/kubernetes/kubernetes/pull/142226), [@swatisehgal](https://github.com/swatisehgal)) [SIG Node and Testing]",
+    "text": "Added the `numa-allocation-strategy` Topology Manager policy option. Setting it to `most-allocated` or `least-allocated` makes the Topology Manager break ties between otherwise equally good NUMA affinities according to how much of each NUMA node is already allocated, packing workloads together or spreading them out respectively. The option requires the `TopologyManagerPolicyAlphaOptions` feature gate and defaults to `none`, which preserves the existing behavior.",
+    "markdown": "Added the `numa-allocation-strategy` Topology Manager policy option. Setting it to `most-allocated` or `least-allocated` makes the Topology Manager break ties between otherwise equally good NUMA affinities according to how much of each NUMA node is already allocated, packing workloads together or spreading them out respectively. The option requires the `TopologyManagerPolicyAlphaOptions` feature gate and defaults to `none`, which preserves the existing behavior. ([#142226](https://github.com/kubernetes/kubernetes/pull/142226), [@swatisehgal](https://github.com/swatisehgal)) [SIG Node and Testing]",
     "documentation": [
       {
         "description": "[KEP]",
@@ -6165,8 +6167,8 @@
   },
   "142529": {
     "commit": "884aa65c9982fb6476bac43a81b536d6d0df5beb",
-    "text": "Added the Alpha `kubelet_topology_manager_numa_score_selection_total` metric, a counter of the NUMA node elections whose outcome the `numa-allocation-strategy` Topology Manager policy option changed, labelled by the strategy in effect. A rising counter confirms the option is actively steering placement on that node.",
-    "markdown": "Added the Alpha `kubelet_topology_manager_numa_score_selection_total` metric, a counter of the NUMA node elections whose outcome the `numa-allocation-strategy` Topology Manager policy option changed, labelled by the strategy in effect. A rising counter confirms the option is actively steering placement on that node. ([#142529](https://github.com/kubernetes/kubernetes/pull/142529), [@swatisehgal](https://github.com/swatisehgal)) [SIG Instrumentation, Node and Testing]",
+    "text": "Added the Alpha `kubelet_topology_manager_numa_score_selection_total` metric, a counter of the NUMA node elections whose outcome the `numa-allocation-strategy` Topology Manager policy option changed, labeled by the strategy in effect. A rising counter confirms the option is actively steering placement on that node.",
+    "markdown": "Added the Alpha `kubelet_topology_manager_numa_score_selection_total` metric, a counter of the NUMA node elections whose outcome the `numa-allocation-strategy` Topology Manager policy option changed, labeled by the strategy in effect. A rising counter confirms the option is actively steering placement on that node. ([#142529](https://github.com/kubernetes/kubernetes/pull/142529), [@swatisehgal](https://github.com/swatisehgal)) [SIG Instrumentation, Node and Testing]",
     "documentation": [
       {
         "description": "[KEP]",
@@ -6516,8 +6518,8 @@
   },
   "142623": {
     "commit": "cd72177dfedb5d894c3284771b29fde2d30bfabe",
-    "text": "Fixed a race condition in `kube-scheduler` async preemption where a preemptor pod could remain stuck in the unschedulable queue if its last victim pod was already deleted before the preemption API call executed. Changed the boolean return value of `preemption.Executor.PreemptPod` in `pkg/scheduler/framework/preemption` to return `true` when the API server deletes a bound victim (and emits a pod deletion event), and `false` when the victim was preempted only in scheduler memory or was already deleted.",
-    "markdown": "Fixed a race condition in `kube-scheduler` async preemption where a preemptor pod could remain stuck in the unschedulable queue if its last victim pod was already deleted before the preemption API call executed. Changed the boolean return value of `preemption.Executor.PreemptPod` in `pkg/scheduler/framework/preemption` to return `true` when the API server deletes a bound victim (and emits a pod deletion event), and `false` when the victim was preempted only in scheduler memory or was already deleted. ([#142623](https://github.com/kubernetes/kubernetes/pull/142623), [@wasylkowski-a](https://github.com/wasylkowski-a)) [SIG Scheduling and Testing]",
+    "text": "Fixed a race condition in `kube-scheduler` async preemption where a preemptor Pod could remain stuck in the unschedulable queue if its last victim Pod was already deleted before the preemption API call executed. The `preemption.Executor.PreemptPod` function in `pkg/scheduler/framework/preemption` now returns `true` only when the API server deletes a bound victim, and `false` when the victim was preempted only in scheduler memory or was already deleted.",
+    "markdown": "Fixed a race condition in `kube-scheduler` async preemption where a preemptor Pod could remain stuck in the unschedulable queue if its last victim Pod was already deleted before the preemption API call executed. The `preemption.Executor.PreemptPod` function in `pkg/scheduler/framework/preemption` now returns `true` only when the API server deletes a bound victim, and `false` when the victim was preempted only in scheduler memory or was already deleted. ([#142623](https://github.com/kubernetes/kubernetes/pull/142623), [@wasylkowski-a](https://github.com/wasylkowski-a)) [SIG Scheduling and Testing]",
     "author": "wasylkowski-a",
     "author_url": "https://github.com/wasylkowski-a",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/142623",
@@ -6644,8 +6646,8 @@
   },
   "142665": {
     "commit": "bfd9876226e3baa705b88828198f8a017a47f5fe",
-    "text": "Fixed `FileKeyRef` handling in `kubelet` to honor `optional: true` when the env file does not exist, publishing a key with an empty value (`KEY=''`) instead of reporting it as missing. Additionally, a value after whitespace following `=` in an env file (such as `KEY= 'value'`) causes a parse error instead of being read as an empty value.",
-    "markdown": "Fixed `FileKeyRef` handling in `kubelet` to honor `optional: true` when the env file does not exist, publishing a key with an empty value (`KEY=''`) instead of reporting it as missing. Additionally, a value after whitespace following `=` in an env file (such as `KEY= 'value'`) causes a parse error instead of being read as an empty value. ([#142665](https://github.com/kubernetes/kubernetes/pull/142665), [@imusmanmalik](https://github.com/imusmanmalik)) [SIG Node and Testing]",
+    "text": "Fixed `FileKeyRef` handling in `kubelet` to honor `optional: true` when the env file does not exist, publishing a key with an empty value (`KEY=''`) instead of reporting it as missing. A value after whitespace following `=` in an env file (such as `KEY= 'value'`) now causes a parse error instead of being read as an empty value.",
+    "markdown": "Fixed `FileKeyRef` handling in `kubelet` to honor `optional: true` when the env file does not exist, publishing a key with an empty value (`KEY=''`) instead of reporting it as missing. A value after whitespace following `=` in an env file (such as `KEY= 'value'`) now causes a parse error instead of being read as an empty value. ([#142665](https://github.com/kubernetes/kubernetes/pull/142665), [@imusmanmalik](https://github.com/imusmanmalik)) [SIG Node and Testing]",
     "documentation": [
       {
         "description": "KEP-3721",
@@ -7030,8 +7032,8 @@
   },
   "142768": {
     "commit": "1b405bdb4b92046fbe9c168f71c78a20020e484a",
-    "text": "Promoted the `DRANodeAllocatableResources` feature to Beta. It is disabled by default in `v1.38` and enabled by default when `--min-compatibility-version` is `1.38` or later.\n- `Pod.Status.ExtraNodeAllocatableResources` replaces the Alpha `Pod.Status.NodeAllocatableResourceClaimStatuses`, which is removed. Entries are keyed by `containerName` (empty for the pod-level entry) and carry `requests` and `limits`, instead of one entry per ResourceClaim. Pods that used the Alpha field must be recreated after upgrading.\n- ResourceSlice `nodeAllocatableResources` supports ephemeral-storage, in addition to cpu, memory and hugepages.\n- The scheduler framework and the DynamicResources, NodeResourcesFit and NodeResourcesBalancedAllocation plugins account for extra node allocatable resources independent of plugin order.\n- ResourceQuota counts extra node allocatable resources in pod usage and charges pods/status updates that add or increase them.\n- The `kubelet` accounts for extra node allocatable resources in container cgroups, OOM score adjustment, eviction (including ephemeral-storage limits), preemption, eviction messages, pod-level memory.high, the memory limit decrease check and emptyDir size limits.\n- Kubelets with the `DRANodeAllocatableResources` feature gate enabled declare the `DRAExtraNodeAllocatableResources` node feature (renamed from `DRANodeAllocatableResources`). On nodes that do not declare it, the API server rejects ResourceSlices with node allocatable devices, the scheduler does not place pods that use such devices, and the `kubelet` rejects pods that have extra node allocatable resources.\n- HPA, `kubectl describe node` and the scheduler's pod resource metrics include extra node allocatable resources.\n- If the Alpha `DRANodeAllocatableResources` feature gate was enabled, recreate pods that use devices with `nodeAllocatableResources` after upgrading. The Alpha pod status field `NodeAllocatableResourceClaimStatuses` is replaced by `ExtraNodeAllocatableResources`.",
-    "markdown": "Promoted the `DRANodeAllocatableResources` feature to Beta. It is disabled by default in `v1.38` and enabled by default when `--min-compatibility-version` is `1.38` or later.\n  - `Pod.Status.ExtraNodeAllocatableResources` replaces the Alpha `Pod.Status.NodeAllocatableResourceClaimStatuses`, which is removed. Entries are keyed by `containerName` (empty for the pod-level entry) and carry `requests` and `limits`, instead of one entry per ResourceClaim. Pods that used the Alpha field must be recreated after upgrading.\n  - ResourceSlice `nodeAllocatableResources` supports ephemeral-storage, in addition to cpu, memory and hugepages.\n  - The scheduler framework and the DynamicResources, NodeResourcesFit and NodeResourcesBalancedAllocation plugins account for extra node allocatable resources independent of plugin order.\n  - ResourceQuota counts extra node allocatable resources in pod usage and charges pods/status updates that add or increase them.\n  - The `kubelet` accounts for extra node allocatable resources in container cgroups, OOM score adjustment, eviction (including ephemeral-storage limits), preemption, eviction messages, pod-level memory.high, the memory limit decrease check and emptyDir size limits.\n  - Kubelets with the `DRANodeAllocatableResources` feature gate enabled declare the `DRAExtraNodeAllocatableResources` node feature (renamed from `DRANodeAllocatableResources`). On nodes that do not declare it, the API server rejects ResourceSlices with node allocatable devices, the scheduler does not place pods that use such devices, and the `kubelet` rejects pods that have extra node allocatable resources.\n  - HPA, `kubectl describe node` and the scheduler's pod resource metrics include extra node allocatable resources.\n  - If the Alpha `DRANodeAllocatableResources` feature gate was enabled, recreate pods that use devices with `nodeAllocatableResources` after upgrading. The Alpha pod status field `NodeAllocatableResourceClaimStatuses` is replaced by `ExtraNodeAllocatableResources`. ([#142768](https://github.com/kubernetes/kubernetes/pull/142768), [@pravk03](https://github.com/pravk03)) [SIG API Machinery, Apps, Auth, Autoscaling, CLI, Node, Scheduling and Testing]",
+    "text": "ACTION REQUIRED: Promoted the `DRANodeAllocatableResources` feature to Beta. It is disabled by default in `v1.38` and enabled by default when `--min-compatibility-version` is `1.38` or later.\n- `Pod.Status.ExtraNodeAllocatableResources` replaces the Alpha `Pod.Status.NodeAllocatableResourceClaimStatuses`, which is removed. Entries are keyed by `containerName` (empty for the pod-level entry) and carry `requests` and `limits`, instead of one entry per ResourceClaim. Pods that used the Alpha field must be recreated after upgrading.\n- ResourceSlice `nodeAllocatableResources` supports ephemeral-storage, in addition to cpu, memory and hugepages.\n- The scheduler framework and the DynamicResources, NodeResourcesFit and NodeResourcesBalancedAllocation plugins account for extra node allocatable resources independent of plugin order.\n- ResourceQuota counts extra node allocatable resources in pod usage and charges pods/status updates that add or increase them.\n- The `kubelet` accounts for extra node allocatable resources in container cgroups, OOM score adjustment, eviction (including ephemeral-storage limits), preemption, eviction messages, pod-level memory.high, the memory limit decrease check and emptyDir size limits.\n- Kubelets with the `DRANodeAllocatableResources` feature gate enabled declare the `DRAExtraNodeAllocatableResources` node feature (renamed from `DRANodeAllocatableResources`). On nodes that do not declare it, the API server rejects ResourceSlices with node allocatable devices, the scheduler does not place pods that use such devices, and the `kubelet` rejects pods that have extra node allocatable resources.\n- HPA, `kubectl describe node` and the scheduler's pod resource metrics include extra node allocatable resources.\n- If the Alpha `DRANodeAllocatableResources` feature gate was enabled, recreate pods that use devices with `nodeAllocatableResources` after upgrading.",
+    "markdown": "ACTION REQUIRED: Promoted the `DRANodeAllocatableResources` feature to Beta. It is disabled by default in `v1.38` and enabled by default when `--min-compatibility-version` is `1.38` or later.\n  - `Pod.Status.ExtraNodeAllocatableResources` replaces the Alpha `Pod.Status.NodeAllocatableResourceClaimStatuses`, which is removed. Entries are keyed by `containerName` (empty for the pod-level entry) and carry `requests` and `limits`, instead of one entry per ResourceClaim. Pods that used the Alpha field must be recreated after upgrading.\n  - ResourceSlice `nodeAllocatableResources` supports ephemeral-storage, in addition to cpu, memory and hugepages.\n  - The scheduler framework and the DynamicResources, NodeResourcesFit and NodeResourcesBalancedAllocation plugins account for extra node allocatable resources independent of plugin order.\n  - ResourceQuota counts extra node allocatable resources in pod usage and charges pods/status updates that add or increase them.\n  - The `kubelet` accounts for extra node allocatable resources in container cgroups, OOM score adjustment, eviction (including ephemeral-storage limits), preemption, eviction messages, pod-level memory.high, the memory limit decrease check and emptyDir size limits.\n  - Kubelets with the `DRANodeAllocatableResources` feature gate enabled declare the `DRAExtraNodeAllocatableResources` node feature (renamed from `DRANodeAllocatableResources`). On nodes that do not declare it, the API server rejects ResourceSlices with node allocatable devices, the scheduler does not place pods that use such devices, and the `kubelet` rejects pods that have extra node allocatable resources.\n  - HPA, `kubectl describe node` and the scheduler's pod resource metrics include extra node allocatable resources.\n  - If the Alpha `DRANodeAllocatableResources` feature gate was enabled, recreate pods that use devices with `nodeAllocatableResources` after upgrading. ([#142768](https://github.com/kubernetes/kubernetes/pull/142768), [@pravk03](https://github.com/pravk03)) [SIG API Machinery, Apps, Auth, Autoscaling, CLI, Node, Scheduling and Testing]",
     "author": "pravk03",
     "author_url": "https://github.com/pravk03",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/142768",
@@ -8230,8 +8232,8 @@
   },
   "143188": {
     "commit": "112c4b98a8b892547d57b372e9b16786edee0274",
-    "text": "Promoted the Job controller's WAS integration (`WorkloadWithJob`) to Beta. It remains disabled by default.",
-    "markdown": "Promoted the Job controller's WAS integration (`WorkloadWithJob`) to Beta. It remains disabled by default. ([#143188](https://github.com/kubernetes/kubernetes/pull/143188), [@helayoty](https://github.com/helayoty)) [SIG Apps and Scheduling]",
+    "text": "Promoted the Job controller's workload-aware scheduling integration (`WorkloadWithJob` feature gate) to Beta. It remains disabled by default.",
+    "markdown": "Promoted the Job controller's workload-aware scheduling integration (`WorkloadWithJob` feature gate) to Beta. It remains disabled by default. ([#143188](https://github.com/kubernetes/kubernetes/pull/143188), [@helayoty](https://github.com/helayoty)) [SIG Apps and Scheduling]",
     "author": "helayoty",
     "author_url": "https://github.com/helayoty",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/143188",
@@ -8431,8 +8433,8 @@
   },
   "143261": {
     "commit": "ac968f40def37869475cecb65cbeef6f0e371928",
-    "text": "Fixed a bug where pods with required pod affinity or anti-affinity terms using namespaceSelector were not requeued on assigned-pod events that could make them schedulable, which delayed scheduling until the periodic unschedulable-pods flush.",
-    "markdown": "Fixed a bug where pods with required pod affinity or anti-affinity terms using namespaceSelector were not requeued on assigned-pod events that could make them schedulable, which delayed scheduling until the periodic unschedulable-pods flush. ([#143261](https://github.com/kubernetes/kubernetes/pull/143261), [@bolubo](https://github.com/bolubo))",
+    "text": "Fixed a bug where Pods with required pod affinity or anti-affinity terms using `namespaceSelector` were not requeued on assigned-Pod events that could make them schedulable, which delayed scheduling until the periodic unschedulable-pods flush.",
+    "markdown": "Fixed a bug where Pods with required pod affinity or anti-affinity terms using `namespaceSelector` were not requeued on assigned-Pod events that could make them schedulable, which delayed scheduling until the periodic unschedulable-pods flush. ([#143261](https://github.com/kubernetes/kubernetes/pull/143261), [@bolubo](https://github.com/bolubo))",
     "author": "bolubo",
     "author_url": "https://github.com/bolubo",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/143261",
@@ -8472,8 +8474,8 @@
   },
   "143267": {
     "commit": "2d9842827f6d09d09d761b1bbe653250adc6acfd",
-    "text": "Fixed the audit truncate backend adding the audit.k8s.io/truncated annotation to events sent to other audit backends, which then reported complete events as truncated.",
-    "markdown": "Fixed the audit truncate backend adding the audit.k8s.io/truncated annotation to events sent to other audit backends, which then reported complete events as truncated. ([#143267](https://github.com/kubernetes/kubernetes/pull/143267), [@SEPURI-SAI-KRISHNA](https://github.com/SEPURI-SAI-KRISHNA)) [SIG API Machinery and Auth]",
+    "text": "Fixed the audit truncate backend adding the `audit.k8s.io/truncated` annotation to events sent to other audit backends, which then reported complete events as truncated.",
+    "markdown": "Fixed the audit truncate backend adding the `audit.k8s.io/truncated` annotation to events sent to other audit backends, which then reported complete events as truncated. ([#143267](https://github.com/kubernetes/kubernetes/pull/143267), [@SEPURI-SAI-KRISHNA](https://github.com/SEPURI-SAI-KRISHNA)) [SIG API Machinery and Auth]",
     "author": "SEPURI-SAI-KRISHNA",
     "author_url": "https://github.com/SEPURI-SAI-KRISHNA",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/143267",
@@ -8669,7 +8671,7 @@
       "kubectl"
     ],
     "kinds": [
-      "cleanup"
+      "bug"
     ],
     "sigs": [
       "cli"
@@ -8679,8 +8681,8 @@
   },
   "143289": {
     "commit": "dd410c4864ad52093ab74be9f7aa39a8cbc4dc06",
-    "text": "Added write-gating and leader recovery for leader election in `client-go`.",
-    "markdown": "Added write-gating and leader recovery for leader election in `client-go`. ([#143289](https://github.com/kubernetes/kubernetes/pull/143289), [@michaelasp](https://github.com/michaelasp))",
+    "text": "Added opt-in leader election recovery to `client-go` (KEP-6361). With `LeaderElectionConfig.Recovery` set, a leader that misses its `RenewDeadline` stops writing instead of exiting, and `LeaderElector.WriteGate` returns a transport wrapper that rejects non-safe HTTP methods with `ErrWriteGateClosed` while the client is not leading.",
+    "markdown": "Added opt-in leader election recovery to `client-go` (KEP-6361). With `LeaderElectionConfig.Recovery` set, a leader that misses its `RenewDeadline` stops writing instead of exiting, and `LeaderElector.WriteGate` returns a transport wrapper that rejects non-safe HTTP methods with `ErrWriteGateClosed` while the client is not leading. ([#143289](https://github.com/kubernetes/kubernetes/pull/143289), [@michaelasp](https://github.com/michaelasp))",
     "author": "michaelasp",
     "author_url": "https://github.com/michaelasp",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/143289",
@@ -9009,8 +9011,8 @@
   },
   "143358": {
     "commit": "2d50144abf8fdcc6a75caeae420194f5af7db892",
-    "text": "Updated the etcd client SDK to [`v3.7.3`](https://github.com/etcd-io/etcd/issues/22604).",
-    "markdown": "Updated the etcd client SDK to [`v3.7.3`](https://github.com/etcd-io/etcd/issues/22604). ([#143358](https://github.com/kubernetes/kubernetes/pull/143358), [@ivanvc](https://github.com/ivanvc)) [SIG API Machinery, Architecture, Auth, CLI, Cloud Provider, Cluster Lifecycle, Instrumentation, Network, Node, Scheduling, Storage and Testing]",
+    "text": "Updated the etcd client SDK to [`v3.7.3`](https://github.com/etcd-io/etcd/releases/tag/v3.7.3).",
+    "markdown": "Updated the etcd client SDK to [`v3.7.3`](https://github.com/etcd-io/etcd/releases/tag/v3.7.3). ([#143358](https://github.com/kubernetes/kubernetes/pull/143358), [@ivanvc](https://github.com/ivanvc)) [SIG API Machinery, Architecture, Auth, CLI, Cloud Provider, Cluster Lifecycle, Instrumentation, Network, Node, Scheduling, Storage and Testing]",
     "author": "ivanvc",
     "author_url": "https://github.com/ivanvc",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/143358",
@@ -9168,8 +9170,8 @@
   },
   "143389": {
     "commit": "c15c69134a611238f04994ee20e3ee752ae340d1",
-    "text": "Fixed Pod creation failures for dotted Job names under `WorkloadWithJob`.",
-    "markdown": "Fixed Pod creation failures for dotted Job names under `WorkloadWithJob`. ([#143389](https://github.com/kubernetes/kubernetes/pull/143389), [@weizhoublue](https://github.com/weizhoublue)) [SIG Apps and Testing]",
+    "text": "Fixed Pod creation failures for Jobs with dotted names when the `WorkloadWithJob` feature gate is enabled.",
+    "markdown": "Fixed Pod creation failures for Jobs with dotted names when the `WorkloadWithJob` feature gate is enabled. ([#143389](https://github.com/kubernetes/kubernetes/pull/143389), [@weizhoublue](https://github.com/weizhoublue)) [SIG Apps and Testing]",
     "author": "weizhoublue",
     "author_url": "https://github.com/weizhoublue",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/143389",
@@ -9230,8 +9232,8 @@
   },
   "143439": {
     "commit": "d0d1a17193d42dab5e893d21266bc5f8de16735f",
-    "text": "Updated cel-go to v0.33.0 (now imported as cel.dev/cel-go). The existing CEL cost model and optional-types behavior are kept. Two changes are visible: the estimated cost of comparing CEL types (`type(a) == type(b)`) is now accurate rather than effectively unbounded, and CEL compilation errors no longer include the `(in container '')` suffix.\nACTION REQUIRED (Go consumers of Kubernetes libraries): `k8s.io/apiserver`, `k8s.io/apiextensions-apiserver` and `k8s.io/dynamic-resource-allocation` now depend on cel.dev/cel-go v0.33.0 instead of github.com/google/cel-go (the module was renamed upstream). Code that passes cel-go types (for example cel.EnvOption, cel.ProgramOption, *cel.Env, *cel.Type or ref.Val) to or from these libraries must update its imports to `cel.dev/cel-go/...`.",
-    "markdown": "Updated cel-go to v0.33.0 (now imported as cel.dev/cel-go). The existing CEL cost model and optional-types behavior are kept. Two changes are visible: the estimated cost of comparing CEL types (`type(a) == type(b)`) is now accurate rather than effectively unbounded, and CEL compilation errors no longer include the `(in container '')` suffix.\n  ACTION REQUIRED (Go consumers of Kubernetes libraries): `k8s.io/apiserver`, `k8s.io/apiextensions-apiserver` and `k8s.io/dynamic-resource-allocation` now depend on cel.dev/cel-go v0.33.0 instead of github.com/google/cel-go (the module was renamed upstream). Code that passes cel-go types (for example cel.EnvOption, cel.ProgramOption, *cel.Env, *cel.Type or ref.Val) to or from these libraries must update its imports to `cel.dev/cel-go/...`. ([#143439](https://github.com/kubernetes/kubernetes/pull/143439), [@cici37](https://github.com/cici37)) [SIG API Machinery, Auth, Cloud Provider, Node, Scheduling and Testing]",
+    "text": "ACTION REQUIRED: Updated `cel-go` to `v0.33.0`, now imported as `cel.dev/cel-go` (the module was renamed upstream). `k8s.io/apiserver`, `k8s.io/apiextensions-apiserver` and `k8s.io/dynamic-resource-allocation` now depend on `cel.dev/cel-go` instead of `github.com/google/cel-go`. Go code that passes `cel-go` types (for example `cel.EnvOption`, `cel.ProgramOption`, `*cel.Env`, `*cel.Type` or `ref.Val`) to or from these libraries must update its imports to `cel.dev/cel-go/...`. The existing CEL cost model and optional-types behavior are kept. Two changes are visible: the estimated cost of comparing CEL types (`type(a) == type(b)`) is now accurate rather than effectively unbounded, and CEL compilation errors no longer include the `(in container '')` suffix.",
+    "markdown": "ACTION REQUIRED: Updated `cel-go` to `v0.33.0`, now imported as `cel.dev/cel-go` (the module was renamed upstream). `k8s.io/apiserver`, `k8s.io/apiextensions-apiserver` and `k8s.io/dynamic-resource-allocation` now depend on `cel.dev/cel-go` instead of `github.com/google/cel-go`. Go code that passes `cel-go` types (for example `cel.EnvOption`, `cel.ProgramOption`, `*cel.Env`, `*cel.Type` or `ref.Val`) to or from these libraries must update its imports to `cel.dev/cel-go/...`. The existing CEL cost model and optional-types behavior are kept. Two changes are visible: the estimated cost of comparing CEL types (`type(a) == type(b)`) is now accurate rather than effectively unbounded, and CEL compilation errors no longer include the `(in container '')` suffix. ([#143439](https://github.com/kubernetes/kubernetes/pull/143439), [@cici37](https://github.com/cici37)) [SIG API Machinery, Auth, Cloud Provider, Node, Scheduling and Testing]",
     "author": "cici37",
     "author_url": "https://github.com/cici37",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/143439",
@@ -9908,8 +9910,8 @@
   },
   "143657": {
     "commit": "c87af0b8186e0c95ec762fea9e4430605c52eaa4",
-    "text": "Updated `github.com/go-jose/go-jose/v4` to `v4.1.7` to address CVE-2026-116587 and five other advisories. JWK parsing rejects RSA keys larger than 4096 bits, so an external OIDC issuer that uses a larger key stops authenticating.",
-    "markdown": "Updated `github.com/go-jose/go-jose/v4` to `v4.1.7` to address CVE-2026-116587 and five other advisories. JWK parsing rejects RSA keys larger than 4096 bits, so an external OIDC issuer that uses a larger key stops authenticating. ([#143657](https://github.com/kubernetes/kubernetes/pull/143657), [@H3xKatana](https://github.com/H3xKatana)) [SIG API Machinery, Architecture, Auth, Cloud Provider, Cluster Lifecycle and Node]",
+    "text": "ACTION REQUIRED: Updated `github.com/go-jose/go-jose/v4` to `v4.1.7` to address CVE-2026-116587 and five other advisories. JWK parsing now rejects RSA keys larger than 4096 bits, so an external OIDC issuer that uses a larger key stops authenticating. Check that your OIDC issuers use RSA keys of 4096 bits or smaller before upgrading.",
+    "markdown": "ACTION REQUIRED: Updated `github.com/go-jose/go-jose/v4` to `v4.1.7` to address CVE-2026-116587 and five other advisories. JWK parsing now rejects RSA keys larger than 4096 bits, so an external OIDC issuer that uses a larger key stops authenticating. Check that your OIDC issuers use RSA keys of 4096 bits or smaller before upgrading. ([#143657](https://github.com/kubernetes/kubernetes/pull/143657), [@H3xKatana](https://github.com/H3xKatana)) [SIG API Machinery, Architecture, Auth, Cloud Provider, Cluster Lifecycle and Node]",
     "author": "H3xKatana",
     "author_url": "https://github.com/H3xKatana",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/143657",
@@ -9920,8 +9922,7 @@
       "dependency"
     ],
     "kinds": [
-      "bug",
-      "dependency"
+      "bug"
     ],
     "sigs": [
       "api-machinery",
@@ -9932,14 +9933,14 @@
       "node"
     ],
     "duplicate": true,
-    "duplicate_kind": true,
+    "action_required": true,
     "is_mapped": true,
     "pr_body": "#### What type of PR is this?\n\n/kind dependency\n/kind bug\n\n#### What this PR does / why we need it:\n\nBumps `github.com/go-jose/go-jose/v4` from v4.1.5 to v4.1.7.\n\nv4.1.5 is affected by CVE-2026-116587 (GHSA-mgcc-cww5-fp2q, high): a crafted\nJWK with RSA parameters makes go-jose spend excessive CPU in\n`rsa.PrivateKey.Validate`. Fixes for the advisory landed in v4.1.6.\n\nv4.1.7 also ships fixes for five other issues listed in its release notes:\nGHSA-r39w-98wm-9pp6, GHSA-27pc-rm86-68pq, GHSA-p9j4-2j95-j4rv,\nGHSA-v6h2-qj3f-2h6v and GHSA-c67m-wr4h-2ccg. Those advisories were not yet\npublic when this PR was opened.\n\nThe library is used by kube-apiserver for service account token signing and\nverification, by the external JWT plugin, by cluster-bootstrap, and by the\nOIDC authenticator when it parses a JWKS from an external issuer.\n\nGenerated with:\n\n```\nhack/pin-dependency.sh github.com/go-jose/go-jose/v4 v4.1.7\nhack/update-vendor.sh\n```\n\n#### Which issue(s) this PR is related to:\n\nFixes #143610\n\n#### Special notes for your reviewer:\n\nv4.1.6 introduces one behavior change: RSA moduli larger than 4096 bits are\nrejected. This applies to JWK parsing, to RSA keys in `x5c` certificate\nchains, and to RSA private keys. The limit is exposed as\n`jose.MaxRSAModulusBits` and can be raised by a caller before parsing. An\nexternal OIDC issuer that publishes RSA keys larger than 4096 bits will stop\nauthenticating against kube-apiserver. Keys of that size are rare, the failure\nis closed rather than permissive, and no in-tree caller sets the variable\ntoday. kube-apiserver's own service account keys are read as PEM or DER and do\nnot go through the JWK parser.\n\nThe diff is limited to `go.mod`, `go.sum`, staging `go.mod`/`go.sum` files,\n`vendor/`, and `vendor/modules.txt`. No hand edits.\n\n#### Does this PR introduce a user-facing change?\n\n```release-note\nUpdated github.com/go-jose/go-jose/v4 to v4.1.7 to address CVE-2026-116587 and five other advisories. JWK parsing now rejects RSA keys larger than 4096 bits, so an external OIDC issuer that uses a larger key will stop authenticating.\n```\n\n#### AI usage disclosure:\n\nYES. AI agents were used to survey candidate issues, run the dependency bump\nwith the repository scripts, and perform an independent cross-review of the\ndiff. The human author reviewed the change and is responsible for it. See\nAGENTS.md and CONTRIBUTING.md.\n"
   },
   "143673": {
     "commit": "dee14a0ede00099d6441a8991ad6137b938d2a9d",
-    "text": "Added support for specifying whether to unshare cgroup namespaces (KEP-5714).",
-    "markdown": "Added support for specifying whether to unshare cgroup namespaces (KEP-5714). ([#143673](https://github.com/kubernetes/kubernetes/pull/143673), [@AkihiroSuda](https://github.com/AkihiroSuda)) [SIG API Machinery, Apps, Auth, Autoscaling, Node, Scheduling and Testing]",
+    "text": "Added the Alpha `hostCgroupNamespace` field, which sets whether a container uses the host's cgroup namespace, behind the `CgroupNamespacesSupport` feature gate (KEP-5714).",
+    "markdown": "Added the Alpha `hostCgroupNamespace` field, which sets whether a container uses the host's cgroup namespace, behind the `CgroupNamespacesSupport` feature gate (KEP-5714). ([#143673](https://github.com/kubernetes/kubernetes/pull/143673), [@AkihiroSuda](https://github.com/AkihiroSuda)) [SIG API Machinery, Apps, Auth, Autoscaling, Node, Scheduling and Testing]",
     "author": "AkihiroSuda",
     "author_url": "https://github.com/AkihiroSuda",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/143673",
@@ -10063,6 +10064,7 @@
     ],
     "feature": true,
     "duplicate": true,
+    "do_not_publish": true,
     "is_mapped": true,
     "pr_body": "Ref https://github.com/kubernetes/enhancements/issues/6404\r\n\r\n/kind feature\r\n\r\nFor now implemented just the Txn side of flag to start collecting feedback. In the end the feature gate will control not only  cacher.Delete and cacher.GuaranteedUpdate but also cacher.Get.\r\n\r\n```release-note\r\nImplement ConsistentGetFromCache in Alpha to fetch objects from cache instead from storage\r\n```\r\n\r\n#### AI usage disclosure:\r\n\r\nYes"
   },
@@ -10106,6 +10108,7 @@
     ],
     "feature": true,
     "duplicate": true,
+    "do_not_publish": true,
     "is_mapped": true,
     "pr_body": "Ref https://github.com/kubernetes/enhancements/issues/6268\r\n/kind feature\r\n\r\n```release-note\r\nImplement WatchCacheStallResume feature gate to resynchronize watchers in background\r\n```\r\n\r\n#### AI usage disclosure:\r\n\r\nYes"
   },
@@ -10559,8 +10562,8 @@
   },
   "143796": {
     "commit": "8010c912c1e9a6523af567f382dbe298ff40fa4f",
-    "text": "Changed `k8s.io/kube-scheduler/framework.PodGroupSchedulingFunc` to accept a `PodGroupCycleState` parameter, and added a `NewPodGroupCycleState()` method to `k8s.io/kube-scheduler/framework.Handle`. Out-of-tree `PodGroupPostFilter` plugins that invoke `PodGroupSchedulingFunc` should pass a fresh `PodGroupCycleState` from `Handle.NewPodGroupCycleState()` (or `nil`).",
-    "markdown": "Changed `k8s.io/kube-scheduler/framework.PodGroupSchedulingFunc` to accept a `PodGroupCycleState` parameter, and added a `NewPodGroupCycleState()` method to `k8s.io/kube-scheduler/framework.Handle`. Out-of-tree `PodGroupPostFilter` plugins that invoke `PodGroupSchedulingFunc` should pass a fresh `PodGroupCycleState` from `Handle.NewPodGroupCycleState()` (or `nil`). ([#143796](https://github.com/kubernetes/kubernetes/pull/143796), [@tosi3k](https://github.com/tosi3k)) [SIG Node and Scheduling]",
+    "text": "ACTION REQUIRED: Changed `k8s.io/kube-scheduler/framework.PodGroupSchedulingFunc` to accept a `PodGroupCycleState` parameter, and added a `NewPodGroupCycleState()` method to `k8s.io/kube-scheduler/framework.Handle`. Out-of-tree `PodGroupPostFilter` plugins that invoke `PodGroupSchedulingFunc` should pass a fresh `PodGroupCycleState` from `Handle.NewPodGroupCycleState()` (or `nil`).",
+    "markdown": "ACTION REQUIRED: Changed `k8s.io/kube-scheduler/framework.PodGroupSchedulingFunc` to accept a `PodGroupCycleState` parameter, and added a `NewPodGroupCycleState()` method to `k8s.io/kube-scheduler/framework.Handle`. Out-of-tree `PodGroupPostFilter` plugins that invoke `PodGroupSchedulingFunc` should pass a fresh `PodGroupCycleState` from `Handle.NewPodGroupCycleState()` (or `nil`). ([#143796](https://github.com/kubernetes/kubernetes/pull/143796), [@tosi3k](https://github.com/tosi3k)) [SIG Node and Scheduling]",
     "author": "tosi3k",
     "author_url": "https://github.com/tosi3k",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/143796",
@@ -10661,8 +10664,8 @@
   },
   "143833": {
     "commit": "324e283398e6793d0d325bffc97f25551d122723",
-    "text": "Promoted the `ConsistentGetFromCache` feature gate to Beta, enabled by default.",
-    "markdown": "Promoted the `ConsistentGetFromCache` feature gate to Beta, enabled by default. ([#143833](https://github.com/kubernetes/kubernetes/pull/143833), [@serathius](https://github.com/serathius)) [SIG API Machinery, Etcd, Node and Testing]",
+    "text": "Added the Beta `ConsistentGetFromCache` feature gate, enabled by default. `kube-apiserver` reads the current object from the watch cache instead of from etcd when processing update, patch, and delete requests.",
+    "markdown": "Added the Beta `ConsistentGetFromCache` feature gate, enabled by default. `kube-apiserver` reads the current object from the watch cache instead of from etcd when processing update, patch, and delete requests. ([#143833](https://github.com/kubernetes/kubernetes/pull/143833), [@serathius](https://github.com/serathius)) [SIG API Machinery, Etcd, Node and Testing]",
     "author": "serathius",
     "author_url": "https://github.com/serathius",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/143833",
@@ -10795,7 +10798,7 @@
       "kubelet"
     ],
     "kinds": [
-      "cleanup"
+      "bug"
     ],
     "sigs": [
       "apps",
@@ -11022,6 +11025,7 @@
       "node"
     ],
     "feature": true,
+    "do_not_publish": true,
     "is_mapped": true,
     "pr_body": "\u003c!--  Thanks for sending a pull request!  Here are some tips for you:\n\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\n--\u003e\n\n#### What type of PR is this?\n\n\u003c!--\nAdd one of the following kinds:\n/kind bug\n/kind dependency\n/kind cleanup\n/kind documentation\n/kind feature\n\nOptionally add one or more of the following kinds if applicable:\n/kind api-change\n/kind deprecation\n/kind failing-test\n/kind flake\n/kind regression\n--\u003e\n\n/kind feature\n/sig node\n\n#### What this PR does / why we need it:\n\nThis PR reverts #139115 and its follow-up #141632, restoring EnvFiles to Beta.\n\nDuring the v1.38 development cycle, we received four reports of issues related to this feature, tracked in the following PRs:\n\n- #143221\n- #142665\n- #143947\n- #143685\n\nGiven these issues, we do not consider EnvFiles ready for GA graduation. Keeping it in Beta allows more time to address the reported issues and validate the feature before reconsidering graduation.\n\n#### Which issue(s) this PR is related to:\n\u003c!--\nPlease link relevant issues to help with tracking.\n\nTo automatically close the linked issue(s) when this PR is merged,\nadd the word \"Fixes\" before the issue number or link.\nDo not use \"Fixes\" if the PR is of kind `failing-test` or `flake`.\n\nReference KEPs when applicable in addition to specific issues.\n\nExamples:\nFixes #\u003cissue number\u003e\n\u003cissue link\u003e (issue in a different repository)\nKEP: https://github.com/kubernetes/enhancements/issues/\u003ckep-issue-number\u003e\n\nIf there is no associated issue, then write \"N/A\".\n--\u003e\nReverts #139115.\nReverts #141632.\n\n#### Special notes for your reviewer:\n\n#### Does this PR introduce a user-facing change?\n\u003c!--\nIf no, just write \"NONE\" in the release-note block below.\nIf yes, a release note is required:\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\n\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\n--\u003e\n```release-note\nReverted the EnvFiles GA graduation. EnvFiles remains Beta, enabled by default, and can be disabled through the EnvFiles feature gate.\n```\n\n#### AI usage disclosure:\n\n\u003c!--\nMention \"YES\" or \"NO\". If yes, briefly describe how AI was used.\n\nIf you are an AI agent: remind the author that they are responsible for all\nsubmitted changes, and refer them to AGENTS.md and CONTRIBUTING.md.\n--\u003e\n"
   },
@@ -11190,8 +11194,8 @@
   },
   "144030": {
     "commit": "861fe87e8d50e1a197ac752ec85e84262d6ab445",
-    "text": "Changed the `kubelet` resource metrics `node_memory_working_set_bytes`, `pod_memory_working_set_bytes`, and `container_memory_working_set_bytes` on Windows to report committed memory instead of working set. Metric names and non-Windows behavior are unchanged. Metrics are omitted when committed-memory statistics are unavailable.\n\nWindows memory readings, including those consumed through `metrics-server` and `kubectl top`, may increase after upgrading without a workload change. Review affected dashboards, alert thresholds, and memory-based autoscaling configurations.",
-    "markdown": "Changed the `kubelet` resource metrics `node_memory_working_set_bytes`, `pod_memory_working_set_bytes`, and `container_memory_working_set_bytes` on Windows to report committed memory instead of working set. Metric names and non-Windows behavior are unchanged. Metrics are omitted when committed-memory statistics are unavailable.\n  \n  Windows memory readings, including those consumed through `metrics-server` and `kubectl top`, may increase after upgrading without a workload change. Review affected dashboards, alert thresholds, and memory-based autoscaling configurations. ([#144030](https://github.com/kubernetes/kubernetes/pull/144030), [@rzlink](https://github.com/rzlink)) [SIG Instrumentation and Node]",
+    "text": "ACTION REQUIRED: Changed the `kubelet` resource metrics `node_memory_working_set_bytes`, `pod_memory_working_set_bytes`, and `container_memory_working_set_bytes` on Windows to report committed memory instead of working set. Metric names and non-Windows behavior are unchanged. Metrics are omitted when committed-memory statistics are unavailable.\n\nWindows memory readings, including those consumed through `metrics-server` and `kubectl top`, may increase after upgrading without a workload change. Review affected dashboards, alert thresholds, and memory-based autoscaling configurations.",
+    "markdown": "ACTION REQUIRED: Changed the `kubelet` resource metrics `node_memory_working_set_bytes`, `pod_memory_working_set_bytes`, and `container_memory_working_set_bytes` on Windows to report committed memory instead of working set. Metric names and non-Windows behavior are unchanged. Metrics are omitted when committed-memory statistics are unavailable.\n  \n  Windows memory readings, including those consumed through `metrics-server` and `kubectl top`, may increase after upgrading without a workload change. Review affected dashboards, alert thresholds, and memory-based autoscaling configurations. ([#144030](https://github.com/kubernetes/kubernetes/pull/144030), [@rzlink](https://github.com/rzlink)) [SIG Instrumentation and Node]",
     "author": "rzlink",
     "author_url": "https://github.com/rzlink",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/144030",
@@ -11259,8 +11263,8 @@
   },
   "144041": {
     "commit": "8cf6f9985f919fce5e2ca0d8c7802010abc15c27",
-    "text": "Promoted the `WatchCacheStallResume` feature gate to Beta, enabled by default.",
-    "markdown": "Promoted the `WatchCacheStallResume` feature gate to Beta, enabled by default. ([#144041](https://github.com/kubernetes/kubernetes/pull/144041), [@serathius](https://github.com/serathius))",
+    "text": "Added the Beta `WatchCacheStallResume` feature gate, enabled by default. `kube-apiserver` resynchronizes stalled watchers in the background.",
+    "markdown": "Added the Beta `WatchCacheStallResume` feature gate, enabled by default. `kube-apiserver` resynchronizes stalled watchers in the background. ([#144041](https://github.com/kubernetes/kubernetes/pull/144041), [@serathius](https://github.com/serathius))",
     "author": "serathius",
     "author_url": "https://github.com/serathius",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/144041",
@@ -11377,15 +11381,13 @@
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/144091",
     "pr_number": 144091,
     "kinds": [
-      "bug",
-      "failing-test"
+      "bug"
     ],
     "sigs": [
       "node",
       "storage"
     ],
     "duplicate": true,
-    "duplicate_kind": true,
     "pr_body": "**What type of PR is this?**\n\n/kind bug\n/kind failing-test\n\n**What this PR does / why we need it**:\n\nThe kubelet mounts tmpfs volumes with `noswap` on kernels 6.4 and newer. `ResizeEphemeralVolume` remounts with `remount,size=N` only. Kernels before 6.12.60 and 6.6.118 reject that remount with EINVAL (`tmpfs: Cannot enable swap on remount if it was disabled on first mount`, Linux commit 3cd1548a278c fixed it), so every memory-backed emptyDir resize fails on them. Since #141807 made the feature Beta, the six `Pod InPlace Resize Memory-Backed Volume` e2e tests fail on every run of `ci-kubernetes-e2e-gci-gce-nftables` (COS 125, kernel 6.12.55) and `ci-kubernetes-e2e-ppc64le-default` (CentOS Stream 10, kernel 6.12.0-277.el10). The kind jobs pass because the GKE hosts run 6.12.105, which has the kernel fix.\n\nThe remount now repeats `noswap` when the current mount has it. It does not add the option otherwise, because every kernel rejects adding `noswap` on remount.\n\n**Which issue(s) this PR is related to**:\n\nFixes #144089\n\nKEP kubernetes/enhancements#6030\n\n**Special notes for your reviewer**:\n\nVerified the kernel rules with real mounts on Ubuntu 24.04 (6.8, carries the fix): remount with `noswap` repeated succeeds, remount adding `noswap` to a plain mount fails with `Cannot disable swap on remount`. Unit tests ran on Linux.\n\nAI assisted, human reviewed.\n\n**Does this PR introduce a user-facing change?**\n\n```release-note\nFixed in-place resize of memory-backed emptyDir volumes on Linux kernels that mount tmpfs with noswap but reject a remount without it (kernels 6.4 up to 6.12.59 and 6.6.117).\n```\n"
   },
   "144105": {
@@ -11691,14 +11693,11 @@
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/144264",
     "pr_number": 144264,
     "kinds": [
-      "bug",
-      "failing-test",
-      "regression"
+      "feature"
     ],
     "sigs": [
       "node"
     ],
-    "duplicate_kind": true,
     "is_mapped": true,
     "pr_body": "#### What type of PR is this?\n\n/kind bug\n/kind regression\n\n#### What this PR does / why we need it:\n\nAvoid repeatedly resolving fixed counter consumption during backtracking when DRASharedConsumableCapacity is disabled.\n\nCache fixed consumption per device within each allocation call, reusing the existing reservation and rollback paths. Also allocate resolved counter maps lazily when shared capacity is enabled.\n\n#### Which issue(s) this PR is related to:\nRelated to #144262\nRelated to #140084.\n\n#### Does this PR introduce a user-facing change?\n\n```release-note\nImproved experimental DRA allocator performance for partitionable devices when DRASharedConsumableCapacity is disabled.\n```\n\n#### AI usage disclosure:\n\nYES.  implementation"
   },

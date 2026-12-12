@@ -7,6 +7,4 @@ releasenote:
   sigs:
   - node
   kinds:
-  - bug
-  - failing-test
-  - regression
+  - feature

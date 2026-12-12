@@ -11,6 +11,6 @@ releasenote:
   - scheduling
   - storage
   kinds:
-  - cleanup
+  - bug
   areas:
   - kubelet

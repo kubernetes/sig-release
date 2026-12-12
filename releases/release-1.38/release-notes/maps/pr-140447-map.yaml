@@ -3,11 +3,12 @@ pr_body: ""
 releasenote:
   text: |-
     Deprecated the `endpoint_slice_controller_changes` metric in favor of `endpoint_slice_controller_changes_total`. Both metrics are emitted during the deprecation period.
+  do_not_publish: false
   sigs:
   - architecture
   - instrumentation
   - network
   kinds:
-  - api-change
+  - deprecation
   areas:
   - stable-metrics
