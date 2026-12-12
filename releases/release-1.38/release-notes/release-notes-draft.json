@@ -11964,7 +11964,7 @@
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/144804",
     "pr_number": 144804,
     "kinds": [
-      "dependency"
+      "bug"
     ],
     "sigs": [
       "release"
