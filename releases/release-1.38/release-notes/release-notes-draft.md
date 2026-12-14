@@ -41,7 +41,7 @@
 - Updated Kubernetes to build using Go `v1.27.2`. ([#143116](https://github.com/kubernetes/kubernetes/pull/143116), [@xmudrii](https://github.com/xmudrii)) [SIG Release and Testing]
 - Updated Kubernetes to build using Go `v1.27.3`. ([#143201](https://github.com/kubernetes/kubernetes/pull/143201), [@dims](https://github.com/dims))
 - Updated Kubernetes to build using Go `v1.27.3`. ([#143339](https://github.com/kubernetes/kubernetes/pull/143339), [@palnabarun](https://github.com/palnabarun)) [SIG Release and Testing]
-- Updated OpenTelemetry to `v1.48.0`. The `otelhttp` `Transport` now uses the HTTP method as the default client span name (`HTTP` for non-standard methods). Update span name filters such as `HTTP GET` to `GET`. ([#144662](https://github.com/kubernetes/kubernetes/pull/144662), [@skitt](https://github.com/skitt)) [SIG API Machinery, Architecture, Auth, CLI, Cloud Provider, Cluster Lifecycle, Instrumentation, Network, Node, Scheduling, Storage and Testing]
+- Updated OpenTelemetry to `v1.48.0`. Changed the `otelhttp` `Transport` to use the HTTP method as the default client span name (`HTTP` for non-standard methods). Update span name filters such as `HTTP GET` to `GET`. ([#144662](https://github.com/kubernetes/kubernetes/pull/144662), [@skitt](https://github.com/skitt)) [SIG API Machinery, Architecture, Auth, CLI, Cloud Provider, Cluster Lifecycle, Instrumentation, Network, Node, Scheduling, Storage and Testing]
 - Updated `google.golang.org/grpc` to `v1.82.2` to address CVE-2026-84445. ([#141976](https://github.com/kubernetes/kubernetes/pull/141976), [@harshitgupta31415](https://github.com/harshitgupta31415)) [SIG API Machinery, Architecture, Auth, CLI, Cloud Provider, Network, Node and Scheduling]
 - Updated `google.golang.org/grpc` to `v1.84.0` to pick up the fix for CVE-2026-84304. Also updated the etcd client SDK to `v3.7.2`. ([#142410](https://github.com/kubernetes/kubernetes/pull/142410), [@dims](https://github.com/dims)) [SIG API Machinery, Architecture, Auth, CLI, Cloud Provider, Cluster Lifecycle, Etcd, Instrumentation, Network, Node, Scheduling and Storage]
 - Updated cAdvisor to `v0.60.6`. ([#142272](https://github.com/kubernetes/kubernetes/pull/142272), [@cmosetick](https://github.com/cmosetick))
@@ -49,7 +49,7 @@
 
 ### Deprecation
 
-- Changed the `kubelet` `CRILosingSupport` metric to report `1.39.0` instead of `1.38.0` as the release where the `cgroupDriver` fallback is planned to be removed. The `kubeadm` preflight warning now refers to "a future release" instead of `1.38`. ([#144484](https://github.com/kubernetes/kubernetes/pull/144484), [@carlory](https://github.com/carlory)) [SIG Cluster Lifecycle, Node and Testing]
+- Changed the `kubelet` `CRILosingSupport` metric to report `1.39.0` instead of `1.38.0` as the release where the `cgroupDriver` fallback is planned to be removed. Changed the `kubeadm` preflight warning to refer to "a future release" instead of `1.38`. ([#144484](https://github.com/kubernetes/kubernetes/pull/144484), [@carlory](https://github.com/carlory)) [SIG Cluster Lifecycle, Node and Testing]
 - Deprecated the `endpoint_slice_controller_changes` metric in favor of `endpoint_slice_controller_changes_total`. Both metrics are emitted during the deprecation period. ([#140447](https://github.com/kubernetes/kubernetes/pull/140447), [@cipheraxat](https://github.com/cipheraxat)) [SIG Architecture, Instrumentation and Network]
 
 ### API Change

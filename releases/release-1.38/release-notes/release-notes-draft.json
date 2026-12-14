@@ -11820,8 +11820,8 @@
   },
   "144484": {
     "commit": "6892fb29c376b8129f9ee6de0e3ca531cc0af443",
-    "text": "Changed the `kubelet` `CRILosingSupport` metric to report `1.39.0` instead of `1.38.0` as the release where the `cgroupDriver` fallback is planned to be removed. The `kubeadm` preflight warning now refers to \"a future release\" instead of `1.38`.",
-    "markdown": "Changed the `kubelet` `CRILosingSupport` metric to report `1.39.0` instead of `1.38.0` as the release where the `cgroupDriver` fallback is planned to be removed. The `kubeadm` preflight warning now refers to \"a future release\" instead of `1.38`. ([#144484](https://github.com/kubernetes/kubernetes/pull/144484), [@carlory](https://github.com/carlory)) [SIG Cluster Lifecycle, Node and Testing]",
+    "text": "Changed the `kubelet` `CRILosingSupport` metric to report `1.39.0` instead of `1.38.0` as the release where the `cgroupDriver` fallback is planned to be removed. Changed the `kubeadm` preflight warning to refer to \"a future release\" instead of `1.38`.",
+    "markdown": "Changed the `kubelet` `CRILosingSupport` metric to report `1.39.0` instead of `1.38.0` as the release where the `cgroupDriver` fallback is planned to be removed. Changed the `kubeadm` preflight warning to refer to \"a future release\" instead of `1.38`. ([#144484](https://github.com/kubernetes/kubernetes/pull/144484), [@carlory](https://github.com/carlory)) [SIG Cluster Lifecycle, Node and Testing]",
     "author": "carlory",
     "author_url": "https://github.com/carlory",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/144484",
@@ -11874,8 +11874,8 @@
   },
   "144662": {
     "commit": "dd649fbef5e8e65b840321c49a1e45c77b7e5081",
-    "text": "Updated OpenTelemetry to `v1.48.0`. The `otelhttp` `Transport` now uses the HTTP method as the default client span name (`HTTP` for non-standard methods). Update span name filters such as `HTTP GET` to `GET`.",
-    "markdown": "Updated OpenTelemetry to `v1.48.0`. The `otelhttp` `Transport` now uses the HTTP method as the default client span name (`HTTP` for non-standard methods). Update span name filters such as `HTTP GET` to `GET`. ([#144662](https://github.com/kubernetes/kubernetes/pull/144662), [@skitt](https://github.com/skitt)) [SIG API Machinery, Architecture, Auth, CLI, Cloud Provider, Cluster Lifecycle, Instrumentation, Network, Node, Scheduling, Storage and Testing]",
+    "text": "Updated OpenTelemetry to `v1.48.0`. Changed the `otelhttp` `Transport` to use the HTTP method as the default client span name (`HTTP` for non-standard methods). Update span name filters such as `HTTP GET` to `GET`.",
+    "markdown": "Updated OpenTelemetry to `v1.48.0`. Changed the `otelhttp` `Transport` to use the HTTP method as the default client span name (`HTTP` for non-standard methods). Update span name filters such as `HTTP GET` to `GET`. ([#144662](https://github.com/kubernetes/kubernetes/pull/144662), [@skitt](https://github.com/skitt)) [SIG API Machinery, Architecture, Auth, CLI, Cloud Provider, Cluster Lifecycle, Instrumentation, Network, Node, Scheduling, Storage and Testing]",
     "author": "skitt",
     "author_url": "https://github.com/skitt",
     "pr_url": "https://github.com/kubernetes/kubernetes/pull/144662",

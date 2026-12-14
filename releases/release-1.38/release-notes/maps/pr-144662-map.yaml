@@ -3,7 +3,6 @@ pr_body: ""
 releasenote:
   text: |-
     Updated OpenTelemetry to `v1.48.0`. Changed the `otelhttp` `Transport` to use the HTTP method as the default client span name (`HTTP` for non-standard methods). Update span name filters such as `HTTP GET` to `GET`.
-The author needs to mirror each edit in the JSON text and markdown and the .md, as they did for the other four.
   do_not_publish: false
   sigs:
   - api-machinery
