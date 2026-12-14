@@ -2,7 +2,7 @@ pr: 144484
 pr_body: ""
 releasenote:
   text: |-
-    Changed the `kubelet` `CRILosingSupport` metric to report `1.39.0` instead of `1.38.0` as the release where the `cgroupDriver` fallback is planned to be removed. The `kubeadm` preflight warning now refers to "a future release" instead of `1.38`.
+    Changed the `kubelet` `CRILosingSupport` metric to report `1.39.0` instead of `1.38.0` as the release where the `cgroupDriver` fallback is planned to be removed. Changed the `kubeadm` preflight warning to refer to "a future release" instead of `1.38`.
   do_not_publish: false
   sigs:
   - cluster-lifecycle
