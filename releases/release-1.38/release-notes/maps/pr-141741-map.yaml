@@ -1,0 +1,11 @@
+pr: 141741
+pr_body: ""
+releasenote:
+  text: |-
+    ACTION REQUIRED: Removed the `PodSchedulingReadiness` feature gate from `kube-scheduler` and related components because the feature is always enabled. Remove this gate from any `--feature-gates` configuration before upgrading.
+  action_required: true
+  do_not_publish: false
+  sigs:
+  - scheduling
+  kinds:
+  - cleanup

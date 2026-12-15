@@ -2,7 +2,8 @@ pr: 143261
 pr_body: ""
 releasenote:
   text: |-
-    Fixed a bug where pods with required pod affinity or anti-affinity terms using namespaceSelector were not requeued on assigned-pod events that could make them schedulable, which delayed scheduling until the periodic unschedulable-pods flush.
+    Fixed a bug where Pods with required pod affinity or anti-affinity terms using `namespaceSelector` were not requeued on assigned-Pod events that could make them schedulable, which delayed scheduling until the periodic unschedulable-pods flush.
+  do_not_publish: false
   sigs:
   - scheduling
   kinds:

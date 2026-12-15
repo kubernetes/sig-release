@@ -2,7 +2,8 @@ pr: 143358
 pr_body: ""
 releasenote:
   text: |-
-    Updated the etcd client SDK to [`v3.7.3`](https://github.com/etcd-io/etcd/issues/22604).
+    Updated the etcd client SDK to [`v3.7.3`](https://github.com/etcd-io/etcd/releases/tag/v3.7.3).
+  do_not_publish: false
   sigs:
   - api-machinery
   - architecture

@@ -1,0 +1,17 @@
+pr: 144693
+pr_body: ""
+releasenote:
+  text: |-
+    Updated `go-oidc` to `v3.22.0` so `kube-apiserver` JWT authenticators verify tokens signed with an ML-DSA-44, ML-DSA-65 or ML-DSA-87 key that the issuer publishes at its JWKS endpoint.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - auth
+  - cli
+  - cloud-provider
+  - node
+  - scheduling
+  - testing
+  kinds:
+  - bug
+  - dependency

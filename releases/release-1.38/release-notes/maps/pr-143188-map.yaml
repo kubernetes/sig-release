@@ -2,7 +2,7 @@ pr: 143188
 pr_body: ""
 releasenote:
   text: |-
-    Promoted the Job controller's WAS integration (`WorkloadWithJob`) to Beta. It remains disabled by default.
+    Promoted the Job controller's workload-aware scheduling integration (`WorkloadWithJob` feature gate) to Beta. It remains disabled by default.
   do_not_publish: false
   sigs:
   - apps

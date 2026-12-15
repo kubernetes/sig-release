@@ -2,7 +2,7 @@ pr: 144041
 pr_body: ""
 releasenote:
   text: |-
-    Promoted the `WatchCacheStallResume` feature gate to Beta, enabled by default.
+    Added the Beta `WatchCacheStallResume` feature gate, enabled by default. `kube-apiserver` resynchronizes stalled watchers in the background.
   do_not_publish: false
   sigs:
   - api-machinery

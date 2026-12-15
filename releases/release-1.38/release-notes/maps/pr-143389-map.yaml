@@ -2,7 +2,7 @@ pr: 143389
 pr_body: ""
 releasenote:
   text: |-
-    Fixed Pod creation failures for dotted Job names under `WorkloadWithJob`.
+    Fixed Pod creation failures for Jobs with dotted names when the `WorkloadWithJob` feature gate is enabled.
   do_not_publish: false
   sigs:
   - apps

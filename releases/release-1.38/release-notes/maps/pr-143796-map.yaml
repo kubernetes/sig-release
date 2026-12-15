@@ -2,7 +2,8 @@ pr: 143796
 pr_body: ""
 releasenote:
   text: |-
-    Changed `k8s.io/kube-scheduler/framework.PodGroupSchedulingFunc` to accept a `PodGroupCycleState` parameter, and added a `NewPodGroupCycleState()` method to `k8s.io/kube-scheduler/framework.Handle`. Out-of-tree `PodGroupPostFilter` plugins that invoke `PodGroupSchedulingFunc` should pass a fresh `PodGroupCycleState` from `Handle.NewPodGroupCycleState()` (or `nil`).
+    ACTION REQUIRED: Changed `k8s.io/kube-scheduler/framework.PodGroupSchedulingFunc` to accept a `PodGroupCycleState` parameter, and added a `NewPodGroupCycleState()` method to `k8s.io/kube-scheduler/framework.Handle`. Out-of-tree `PodGroupPostFilter` plugins that invoke `PodGroupSchedulingFunc` should pass a fresh `PodGroupCycleState` from `Handle.NewPodGroupCycleState()` (or `nil`).
+  action_required: true
   do_not_publish: false
   sigs:
   - node

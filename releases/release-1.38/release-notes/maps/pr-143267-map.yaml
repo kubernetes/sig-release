@@ -1,0 +1,13 @@
+pr: 143267
+pr_body: ""
+releasenote:
+  text: |-
+    Fixed the audit truncate backend adding the `audit.k8s.io/truncated` annotation to events sent to other audit backends, which then reported complete events as truncated.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  - auth
+  kinds:
+  - bug
+  areas:
+  - apiserver

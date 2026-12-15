@@ -2,7 +2,8 @@ pr: 143289
 pr_body: ""
 releasenote:
   text: |-
-    Added write-gating and leader recovery for leader election in `client-go`.
+    Added opt-in leader election recovery to `client-go` (KEP-6361). With `LeaderElectionConfig.Recovery` set, a leader that misses its `RenewDeadline` stops writing instead of exiting, and `LeaderElector.WriteGate` returns a transport wrapper that rejects non-safe HTTP methods with `ErrWriteGateClosed` while the client is not leading.
+  do_not_publish: false
   sigs:
   - api-machinery
   kinds:

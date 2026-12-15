@@ -3,6 +3,7 @@ pr_body: ""
 releasenote:
   text: |-
     Graduated the container env files feature to GA. The `EnvFiles` feature gate is locked to enabled.
+  do_not_publish: true
   sigs:
   - node
   kinds:

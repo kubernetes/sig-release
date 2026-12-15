@@ -1,0 +1,14 @@
+pr: 142226
+pr_body: ""
+releasenote:
+  text: |-
+    Added the `numa-allocation-strategy` Topology Manager policy option. Setting it to `most-allocated` or `least-allocated` makes the Topology Manager break ties between otherwise equally good NUMA affinities according to how much of each NUMA node is already allocated, packing workloads together or spreading them out respectively. The option requires the `TopologyManagerPolicyAlphaOptions` feature gate and defaults to `none`, which preserves the existing behavior.
+  do_not_publish: false
+  sigs:
+  - node
+  - testing
+  kinds:
+  - feature
+  areas:
+  - test
+  - kubelet

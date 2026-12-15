@@ -2,7 +2,7 @@ pr: 143833
 pr_body: ""
 releasenote:
   text: |-
-    Promoted the `ConsistentGetFromCache` feature gate to Beta, enabled by default.
+    Added the Beta `ConsistentGetFromCache` feature gate, enabled by default. `kube-apiserver` reads the current object from the watch cache instead of from etcd when processing update, patch, and delete requests.
   do_not_publish: false
   sigs:
   - api-machinery

@@ -1,0 +1,10 @@
+pr: 144791
+pr_body: ""
+releasenote:
+  text: |-
+    Changed the `client-go` metadata client to reject namespace and name values that are not valid path segments, matching the dynamic client. The `kube-controller-manager` garbage collector no longer follows redirects.
+  do_not_publish: false
+  sigs:
+  - api-machinery
+  kinds:
+  - bug
