@@ -2,7 +2,7 @@ pr: 143998
 pr_body: ""
 releasenote:
   text: |-
-    Fixed validation for `PodLevelResources` to ensure individual init container resource limits do not exceed pod-level resource limits (gated by `PodLevelResourcesFixInitContainerLimits`, enabled by default).
+    ACTION REQUIRED: Pods with an init container or sidecar limit above the pod-level limit (`spec.resources.limits`) for the same resource are now rejected on creation. Existing workloads stay editable, but can't create new Pods until this is fixed. Before upgrading, lower the container limit or raise the pod-level limit. To postpone this, set the `PodLevelResourcesFixInitContainerLimits` feature gate to `false` on the API server, and on the kubelet for static Pods.
   do_not_publish: false
   sigs:
   - apps
