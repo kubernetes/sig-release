@@ -375,6 +375,17 @@ The `--build-version` value can be found by looking for the `BUILDVERSION` param
 | `v1.37.0` | `v1.37.0-rc.1+<hash>` |
 | `v1.37.1` | `v1.37.0+<hash>` |
 
+> [!NOTE]
+Builds of a source tree that was already bumped to the upcoming pre-release use the snapshot format `<commit distance>.<label>.<N>` instead,
+for example `v1.37.0-12.alpha.2+<hash>` for `v1.37.0-alpha.2`.
+`krel` tags exactly the pre-release named in the snapshot and rejects it if it does not match `--type`.
+
+The source code version is not bumped by `krel` on `master`. Before cutting the next alpha or beta there,
+someone has to bump it with a pull request containing the result of `hack/update-version.sh <major>.<minor>.0-<alpha|beta>.<N>`.
+This should happen early enough that the master branch with the upcoming version gets sufficient soak time in periodic CI testing.
+On release branches `krel` creates this bump commit itself. Testing the result in advance is not important there
+because in contrast to the master branch, the behavior of the code no longer changes for rc.0 or patch releases.
+
 The mock release generally takes about **10 minutes**.
 
 > [!NOTE]
@@ -565,26 +576,35 @@ krel history --branch release-1.33 --date-from 2025-04-23 --date-to 2025-04-24
 
 ### [RC.0 only] Considerations and post branch creation release tasks
 
-Remember that before launching the `nomock release` command for an rc.0, you need to ensure that the image promo job for the next alpha.0 has been completed successfully.
-
 #### Next Release Branch Creation
 
 > [!IMPORTANT]  
 > The new release branch is created in the `nomock` staging phase and pushed to the repository during the `nomock` release phase of an rc.0 cut.
 
 During a `rc.0` release our release tooling creates a new release branch named `release-X.Y`, where `X.Y.0` is the version of the upcoming release. 
-Additionally, the `rc.0` release automatically triggers an `alpha.0` build for the subsequent release (e.g. for `v1.34.0-rc.0`, `v1.35.0-alpha.0` is created automatically).
-
 Behind the scenes `krel` creates the branch and pushes it to the remote. 
+Before tagging `vX.Y.0-rc.0`, `krel` runs `hack/update-version.sh X.Y.0-rc.0` on the new branch and commits the result as "Bump version to X.Y rc.0", so that the source code version matches the tag.
+
+The `rc.0` release does **not** create an `alpha.0` tag for the subsequent release, as in releases <= 1.38.
+Starting with 1.39, alpha.0 is the first regular release in the new release cycle (see [next alpha.0](#next-alpha0)).
 
 At the same time Prow’s [`branchprotector`](https://git.k8s.io/test-infra/prow/cmd/branchprotector/README.md) runs every hour at 54 minutes past the hour and automatically adds [branch protection](https://help.github.com/articles/about-protected-branches/) to any new branch in the `kubernetes/kubernetes` repo, including the newly created one.
 No need to manually create the branch protection rule.
 
 However, it is important to ensure that the branch is protected. We had cases where the branch was not protected and this was noticed very late.
 
-> [!NOTE]  
-This means that the staging step will take about twice as long, as it will stage both versions `vX.Y.0-rc.0` and `vX.{Y+1}.0-alpha.0`. 
-The release step will also be extended, but not substantially longer in time.
+#### Next alpha.0
+
+After the source code on `master` has been bumped to `X.{Y+1}.0-alpha.0` through a pull request
+with the result of `hack/update-version.sh` and all other changes that may be needed for the new minor release,
+`master` builds are published as snapshots of the upcoming alpha.0, for example `v1.35.0-99.alpha.0+<hash>` (`<commit distance>.<label>.<N>`).
+Cut `v1.35.0-alpha.0` with the usual mock and nomock stage and release steps, using such a snapshot as build version:
+
+```
+krel stage --type=alpha --branch=master --build-version=v1.35.0-99.alpha.0+<hash>
+```
+
+Image promotion for this alpha.0 is a separate cut and does not block the `nomock release` of the rc.0.
 
 #### Post branch creation release tasks
 
