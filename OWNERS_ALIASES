@@ -1,8 +1,8 @@
 aliases:
   sig-release-leads:
     - cpanato # SIG Technical Lead
-    - jeremyrickard # SIG Chair
     - justaugustus # SIG Chair
+    - katcosgrove # SIG Chair
     - puerco # SIG Technical Lead
     - saschagrunert # SIG Chair
     - Verolop # SIG Technical Lead
