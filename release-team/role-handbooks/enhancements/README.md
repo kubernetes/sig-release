@@ -153,7 +153,7 @@ the authors request a PRR approval. See [submitting a KEP for production readine
 
 When should a KEP owner request for a new PRR?
 1. When the KEP is ready to move to `implementable` state from `provisional`.
-2. Everytime the KEP graduates to a new stage (`alpha`/`beta`/`stable`) the KEP needs a new PRR approval. If the KEP is graduating and is missing a section in the README that was not required for earlier stages (e.g. the scalability section is only required for `beta` or `stable`) it will need a new PRR review.
+2. Every time the KEP graduates to a new stage (`alpha`/`beta`/`stable`), the KEP needs a new PRR approval. If the KEP is graduating and is missing a section in the README that was not required for earlier stages (e.g. the scalability section is only required for `beta` or `stable`) it will need a new PRR review.
 3. When there are major changes introduced in the responses of the PRR questionnaire in the KEP README.md file (this requires a new PRR review even if the KEP is staying in the same stage).
 
 For example, the Enhancements team needs to check the KEP has PRR approval when:
