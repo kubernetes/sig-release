@@ -73,8 +73,10 @@
     - [Modify prow config file](#modify-prow-config-file)
     - [Create milestone](#create-milestone)
     - [Update Netlify](#update-netlify-1)
+    - [Generate the reference documentation](#generate-the-reference-documentation)
     - [Update Slack](#update-slack)
     - [Reassign issues](#reassign-issues)
+    - [Evaluate your shadows](#evaluate-your-shadows)
     - [Clean up access](#clean-up-access)
   - [Review Docs Process & Transition](#review-docs-process-update-handbook-and-transition)
     - [Review & Updates](#review--updates)
@@ -89,11 +91,13 @@ This timeline provides a week-by-week breakdown of Docs team responsibilities th
 
 For each release, the schedule with deliverables is added to the release directory. This section talks about specific Docs Lead deliverables for each milestone in the release timeline.
 
-Read the release timeline and **make sure the timeline includes deadlines for documentation work**, e.g: [1.35 timeline](https://github.com/kubernetes/sig-release/tree/master/releases/release-1.35#timeline):
+Read the release timeline and **make sure the timeline includes deadlines for documentation work**, which is in the README of [`releases/release-[future release]`](https://github.com/kubernetes/sig-release/tree/master/releases):
 
-- Docs deadline - Reminder for *Open placeholder PRs* in the respective KEPs (~3.5 weeks before release)
-- Docs deadline - Reminder for *PRs ready for review* in the respective KEPs (~2 weeks before release)
-- Docs complete - All PRs reviewed and ready to merge (~1 week before release)
+- Docs deadline — *Open placeholder PRs* for the respective KEPs (between Enhancements Freeze and Code Freeze)
+- Docs deadline — *PRs ready for review* for the respective KEPs (usually in the two weeks after Code Freeze)
+- Docs Freeze — all PRs reviewed and ready to merge (one to two weeks after *PRs ready for review*)
+
+The exact dates are not fixed. They depend on the timeline of each release, so always take them from the release timeline.
 
 If these deadlines aren't listed in the release timeline, request that the Release Lead add them.
 Define deadlines clearly e.g. avoid using EOD as it's ambiguous - use AoE (Anywhere on Earth) or specify an exact time and time zone instead e.g. "Thursday 21st May 2026 (AoE) / Friday 22nd May 2026, 12:00 UTC".
@@ -106,6 +110,7 @@ Responsibilities of the Docs Team:
 > [!Note]
 > - The blog-PR is tracked by the Release Comms Team.
 > - The kubernetes/website repo changed from using a `master` branch to a `main` branch in 2021. Be aware that several linked, example PRs uses the `master` branch.
+> - The week numbers in the section headings are approximate. The length of the cycle changes from release to release, so go by the dates in the release timeline.
 
 > [!Tip]
 > For the end-of-year release, KubeCon NA and the US Thanksgiving holiday can be additional impediments to Docs-related deadlines. Please communicate to enhancement owners/contributors about upcoming deadlines earlier and more frequently.
@@ -262,13 +267,12 @@ Check the Docs view [here](https://github.com/orgs/kubernetes/projects/264/views
 
 #### Access & Permission Setup
 
-- Make sure you are included in the `k/sig-release` release team group [sig-release/group.yaml](https://github.com/kubernetes/k8s.io/blob/main/groups/sig-release/groups.yaml)
+- Make sure you are included in the `release-team` group in the `kubernetes/k8s.io` repo: [sig-release/groups.yaml](https://github.com/kubernetes/k8s.io/blob/main/groups/sig-release/groups.yaml)
   - Example: [v1.35 PR to update release team groups](https://github.com/kubernetes/k8s.io/pull/8498)
 - Open a PR to add the Docs Team in the `release-[future release]`. Here is an example of the [v1.35 Release Team](https://github.com/Urvashi0109/sig-release/blob/558161ffcdd2791543a233bd19f88b9e62b06cd8/releases/release-1.35/release-team.md).
   - Example PR: [v1.35 Docs Shadows PR](https://github.com/kubernetes/sig-release/pull/2875)
-- Please create a PR against `k/sig-release` repo to include the email ids of the Docs Team member of this release under `release-team` and `release-team-shadows` group in [sig-release/group.yaml](https://github.com/kubernetes/k8s.io/blob/main/groups/sig-release/groups.yaml).
+- Please create a PR against the `kubernetes/k8s.io` repo to include the email ids of the Docs Team member of this release under `release-team` and `release-team-shadows` group in [sig-release/group.yaml](https://github.com/kubernetes/k8s.io/blob/main/groups/sig-release/groups.yaml).
   - Example: [v1.35 Docs Shadows PR](https://github.com/kubernetes/k8s.io/pull/8585)
-- Open a PR to add yourself (Docs Lead Only) to `k/k` [CHANGELOG OWNERS](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/OWNERS) `approvers` and `reviewers` section.
 - Make sure you are part of the [sig-docs-en-owners](https://github.com/orgs/kubernetes/teams/sig-docs-en-owners).
 - Open a PR for approval permission in the [OWNERS_ALIASES](https://github.com/kubernetes/website/blob/main/OWNERS_ALIASES)
   - Example PR: [v1.21 release](https://github.com/kubernetes/website/pull/26114).
@@ -560,6 +564,11 @@ All the members of the Docs team will take turn based on the Responsibility Sign
 Update the release notes draft, a markdown file which will become the final document which will encompass all release notes written by contributors during the current release cycle. See previous drafts for versions [1.25](https://github.com/kubernetes/sig-release/blob/master/releases/release-1.25/release-notes/release-notes-draft.md), [v1.24](https://github.com/kubernetes/sig-release/blob/master/releases/release-1.24/release-notes/release-notes-draft.md) or [v1.23](https://github.com/kubernetes/sig-release/blob/master/releases/release-1.23/release-notes/release-notes-draft.md).
 Detailed instructions for generating the release notes bundle is in the [krel release-notes subcommand documentation](https://github.com/kubernetes/release/blob/master/docs/krel/release-notes.md).
  
+> [!Tip]
+> Check two things before your first run. Both otherwise fail late or without an error:
+> - `krel` pushes the draft branch to your fork over SSH, so your GitHub account needs an SSH key (`ssh -T git@github.com`). The token only covers the API calls.
+> - `$EDITOR` must block until you close the file, for example `code --wait`. If the editor returns at once, `krel` reads an empty map and drops your edit.
+
 #### Periodically Review and Fix New Release Notes
  
 The Docs team must make sure that the final document includes well-written and informative release notes. To achieve a high-quality document the team should review and edit the notes by running `krel release-notes --fix` weekly or as often as development pace demands.
@@ -831,6 +840,8 @@ Once you have a candidate:
 - Reach out to the Subproject Lead(s) and the Release Lead in Slack group DM for further discussion.
 - If no suitable candidates are available, you may choose to lead again or nominate someone outside of the current release team. Please discuss with the Subproject Lead(s) and the Release Lead for the same.
 
+After the release, nominate your successor publicly with a comment on the "Assemble Kubernetes v[future FUTURE release] Release Team" issue in `kubernetes/sig-release`, usually after the Release Lead has posted theirs.
+
 ## Late-Middle Steps (Weeks 7-8) - Sync with Comms team on the release blog post
 
 The Docs Lead is responsible for publishing the release blog post during the release day. Therefore, it's important to
@@ -875,6 +886,8 @@ During these weeks, the Docs Lead focuses on finalizing release notes, coordinat
    - Ensure conformance to [Documentation Style Guide](https://kubernetes.io/docs/contribute/style/style-guide/)
    - Check: consistent tone, grammar, clarity, appropriate technical detail
    - **⚠️ Keep both files in sync with identical changes**
+   - Put any change to a note's text in its map file as well (`maps/pr-<number>-map.yaml`). A later regeneration, for example at `rc.1`, rebuilds both draft files from the maps and drops edits that exist only in the drafts.
+   - Run `krel release-notes validate` on the `maps` directory before you push. An invalid map blocks the next generation.
 
 3. **Commit and Create PR**
    ```bash
@@ -927,7 +940,6 @@ During these weeks, the Docs Lead focuses on finalizing release notes, coordinat
 The goal here is to identify a **Point of Contact (PoC)** within SIG Docs who can help the Docs Lead with release day tasks and answer questions. Reach out via the SIG Docs meeting or on [#sig-docs](https://kubernetes.slack.com/messages/sig-docs) to confirm:
 
 - **Who** will be available on release day to help with Netlify configuration updates and release blog post publication?
-- **Generated docs readiness** — Confirm that the Kubernetes API reference, kubectl documentation, and components documentation are ready (these are generated by a SIG Docs tech lead). See [Generating Reference Documentation for a Release](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/) for the process and the pull requests each reference set needs.
 
 **Sample Message (post in [#sig-docs](https://kubernetes.slack.com/messages/sig-docs) Slack channel and also bring to attention during the SIG Docs meeting):**
 
@@ -936,9 +948,7 @@ Hi @sig-docs-leads 👋
 
 The v[future release] release is scheduled for **[Day], [Date] at [Time] [Timezone]**.
 
-Could someone from SIG Docs be the point of contact for the Docs Lead on release day? Specifically:
-1. **Release day support** - Help with Netlify configuration updates and release blog post publication
-2. **Generated docs status** - Please confirm these are ready: Kubernetes API reference, kubectl documentation, components documentation
+Could someone from SIG Docs be the point of contact for the Docs Lead on release day, to help with Netlify configuration updates and release blog post publication?
 
 Thank you!
 ```
@@ -985,7 +995,7 @@ The following fields are required:
   - `releaseDate`: <YYYY-MM-DD> # date of release
   - `next`: <1.xy.1>
   - `cherryPickDeadline`: <YYYY-MM-DD> # the Friday before `targetDate`
-  - `targetDate`: <YYYY-MM-DD> # the 2nd Wednesday of the next month
+  - `targetDate`: <YYYY-MM-DD> # usually the 2nd Tuesday of the month after the release; ask a Release Manager to confirm
   - `maintenanceModeStartDate`: # 2 months before `endOfLifeDate`
   - `endOfLifeDate`: <YYYY-MM-DD> # the 28th of the month after 1 year and 2 months after the release
 
@@ -1006,7 +1016,7 @@ The release cut happens quite early on the release day, a couple of hours before
 
 ### Update the site configuration files for previous releases
 
-Working from your fork of the `kubernetes/website` repository, update the `config.toml` files for the 4 previous releases. You need to open 4 separate PRs, because each release has its own `release-` branch.
+Working from your fork of the `kubernetes/website` repository, update the `hugo.toml` files for the 4 previous releases. You need to open 4 separate PRs, because each release has its own `release-` branch.
 
 For the immediately previous release, there will not be a `release-[previous-release]` branch, so you should open the pull request updating the site configuration for the previous release targeting `main` and update the base branch to `release-[previous-release]` once you have created the `release-[previous-release]` branch.
 
@@ -1028,7 +1038,7 @@ Changes required:
 - Set `deprecated` to `true`.
 - For each previous release, update the patch version to the latest patch version available.
 
-Here is an example of the steps taken to update the release 1.28 config.toml for the future release 1.29, as well as the [PR](https://github.com/kubernetes/website/pull/44298)
+Here is an example of the steps taken to update the release 1.28 `hugo.toml` for the future release 1.29, as well as the [PR](https://github.com/kubernetes/website/pull/44298)
 
 ```shell
 git remote add upstream https://github.com/kubernetes/website.git && git remote set-url --push upstream no_push
@@ -1043,7 +1053,7 @@ Go to your fork in a browser: https://www.github.com/{YOUR_USER}/website
 Submit a PR against upstream `main` from your fork's branch `update-release-[previous-release]-hugo.toml`. The day before the release, once you have created the `release-[previous-release]` branch, change the base branch for this PR from `main` to `release-[previous-release]`
 ```
 
-Here is an example of the steps taken to update the release 1.27 config.toml for the future release v1.29, as well as the [PR](https://github.com/kubernetes/website/pull/44299)
+Here is an example of the steps taken to update the release 1.27 `hugo.toml` for the future release v1.29, as well as the [PR](https://github.com/kubernetes/website/pull/44299)
 
 ```shell
 git fetch upstream release-1.27
@@ -1061,7 +1071,7 @@ git push origin update-release-1.27-hugo.toml
 ### Update the site configuration files for future release
 
 The future release branch site configuration also needs to be updated to reflect the latest patch versions of the past releases.
-Create a PR against the `dev-[future-release]` branch to update the `config.toml` file that matches the [PRs for previous releases](#update-the-site-configuration-files-for-previous-releases).
+Create a PR against the `dev-[future-release]` branch to update the `hugo.toml` file that matches the [PRs for previous releases](#update-the-site-configuration-files-for-previous-releases).
 
 ### Inform localization teams
 
@@ -1176,6 +1186,7 @@ release day.
 - Final version of release notes committed for release.
 - Close the _Known Issues_ Issue and make sure everything has been resolved.
 - Release Notes must be merged into `master` prior to the release. If this is not done the release will include the latest draft.
+- If a release notes fix merges after the cut, the published CHANGELOG does not pick it up: nothing regenerates the `v[future release].0` section. Make the same change by hand in `CHANGELOG/CHANGELOG-[future release].md` in `kubernetes/kubernetes`, open a PR against `master`, and ask a Release Manager to approve it.
 - Keep an eye on the `#release-notes` channel for any questions, requests, edits, or missed release notes.
 
 #### Review milestone
@@ -1281,8 +1292,9 @@ Afterwards, submit an unfreeze announcement following our [protocols](#communica
 
 ### Close the [future release] milestone
 
-- Merge the 4 config.toml's created as part of the sunsetting docs.
+- Merge the 4 `hugo.toml` PRs created as part of the sunsetting docs.
   - Remove hold from the configuration PRs to allow merge automatically by Prow.
+- Move anything still open on the milestone to the next one first (see [Reassign issues](#reassign-issues)).
 - Find the open milestone for [future release] and close it. ⚠️ Be careful not to delete it.
 
 ## Day after Release - Prepare the Next Docs Lead for Success
@@ -1336,13 +1348,33 @@ Log in to [Netlify](https://app.netlify.com/) and navigate to the Sites tab.
 
 - Save the change and verify that the change is live at [https://kubernetes-io-vnext-staging.netlify.com/](https://kubernetes-io-vnext-staging.netlify.com/).
 
+### Generate the reference documentation
+
+The reference documentation for [future release] is generated after the release, not before: generation needs the release tag. Follow [Generating Reference Documentation for a Release](https://kubernetes.io/docs/contribute/generate-ref-docs/release-generation/) and open the pull requests against `main`.
+
+- **Kubernetes API reference**: can start as soon as the `v[future release].0` tag exists.
+- **Component, kubectl, kubeadm and configuration API references**: wait for the matching Go module tags (`v0.x.0` of `k8s.io/api` and the other staging repositories, where `x` is the minor version of the release), which appear a few hours after the release.
+
+The Docs team does this work. Assign each set to a member of the team (the Lead or a shadow) before release day, and ask SIG Docs to review the pull requests.
+
+> [!Tip]
+> Rehearse the generation from a pre-release tag before Code Freeze, without merging anything. It finds local setup problems and new configuration API versions while there is still time to fix them.
+
 ### Update Slack
 
-Announce that `[dev-future FUTURE release]` branch is open for new feature docs on slack #sig-docs.
+Once the Prow change above has merged, announce in `#sig-docs` that the `dev-[future FUTURE release]` branch is open for feature docs:
+
+```
+Hi #sig-docs 👋 `dev-[future FUTURE release]` is open for v[future FUTURE release] feature docs. PRs against it get the milestone automatically.
+```
 
 ### Reassign issues
 
-Assign any issues / features / PRs (that missed the release) to the new Docs Lead.
+List the issues and PRs that are still open on the [future release] milestone. Move each one to the new milestone with `/milestone [future FUTURE release]`, and send the list to the incoming Docs Lead so they know what they inherit. Blog PRs belong to the Comms team: ask them before you move one.
+
+### Evaluate your shadows
+
+After the release, the Release Lead shares a shadow evaluation form. Fill in one entry for each shadow, including any who left partway through the cycle.
 
 ### Clean up access
 
