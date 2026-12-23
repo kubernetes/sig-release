@@ -44,14 +44,14 @@ The following groups should be members:
 * The current release cycle's Communications Lead & Comms Shadows
 * SIG Release Chairs
 
-The list must rotated/actively managed every cycle. Submit a PR to update [this document](https://git.k8s.io/k8s.io/groups/groups.yaml) per the milestone activities described below.
+The list must be rotated/actively managed every cycle. Submit a PR to update [this document](https://git.k8s.io/k8s.io/groups/sig-release/groups.yaml) per the milestone activities described below.
 
 ### Slack Channel
 
 There is a channel on the Kubernetes Slack workspace, `#release-comms`, which is used by the communications release team to coordinate their efforts. If you're on the communications team, or applying to be, then it would be advantageous to follow along with the conversations. The Communications Coordinator (often referred to as the "Comms Lead") should post a status here at a regular cadence to keep release team members and other stakeholders informed.
 
 How a particular team communicates day-to-day is up to the Comms Lead and teams members, but usually they Slack DM on day-to-day coordination and post summary updates in `#release-comms`.
-A good practice is to also update `#sig-docs` and `#sig-docs-blogs` channels with the status of the release blog, feature blogs, and other deliverables.
+A good practice is to also update `#sig-docs` and `#sig-docs-blog` channels with the status of the release blog, feature blogs, and other deliverables.
 
 For the weekly status post, use the [weekly status update template](/release-team/role-handbooks/communications/templates/weekly-status-update.md). It covers the upcoming deadlines, the team's action items, the feature blog opt-in counts, and who is covering each Release Team meeting slot.
 
@@ -125,7 +125,7 @@ An example of this final PR can be found [here](https://github.com/kubernetes/we
 
 4. The release blog will be published on the Kubernetes blog on the agreed date.
 
-5. Once the release blog is published, the Comms Lead should share the blog in `#announcements` ([example](https://kubernetes.slack.com/archives/C9T0QMNG4/p1756378122306569)) and `#release-comms` ([example](https://kubernetes.slack.com/archives/CNT9Y603D/p1756388540054189)) Slack channels. To get access to write in `#announcements`, please reach out Slack admins in #slack-admins.
+5. Once the release blog is published, the Comms Lead should share the blog in `#announcements` ([example](https://kubernetes.slack.com/archives/C9T0QMNG4/p1756378122306569)) and `#release-comms` ([example](https://kubernetes.slack.com/archives/CNT9Y603D/p1756388540054189)) Slack channels. To get access to write in `#announcements`, please reach out to Slack admins in #slack-admins.
 
 ### Feature blogs
 
@@ -145,7 +145,7 @@ It helps to work closely with the Release Lead and use the respective SIG Slack 
 **Reach out in KEP issues to ask for feature blog opt-in.** Ask every KEP owner if they want to contribute a blog by reaching out in the KEP issue. Example messaging can be found [here](/release-team/role-handbooks/communications/templates/feature-blog-messages.md).
 
 > [!IMPORTANT]
-> **Make sure to proactively track PRs raised against the k/website repository** Feature blog authors sometimes open PRs on [kubernetes/website](https://github.com/kubernetes/website/pulls?q=is%3Apr+is%3Aopen+label%3Ablog) with the `blog` label independently before or during the comms team’s outreach process without notifying anyone in the KEP thread. These PRs will not appear in the opt-in tracking sheet and can be missed entirely if the team only tracks blogs sourced from direct responses. Starting from the enhancements freeze and continuing through the feature blog freeze, it is important to regularly check for open PRs labeled `blog` on the k/website repository and cross-reference them against the feature blog tracking board. Any PRs not already tracked should be added, assigned to a comms team member and any further outreach must be conduted via the blog PR (not the KEP issue).
+> **Make sure to proactively track PRs raised against the k/website repository** Feature blog authors sometimes open PRs on [kubernetes/website](https://github.com/kubernetes/website/pulls?q=is%3Apr+is%3Aopen+label%3Ablog) with the `blog` label independently before or during the comms team’s outreach process without notifying anyone in the KEP thread. These PRs will not appear in the opt-in tracking sheet and can be missed entirely if the team only tracks blogs sourced from direct responses. Starting from the enhancements freeze and continuing through the feature blog freeze, it is important to regularly check for open PRs labeled `blog` on the k/website repository and cross-reference them against the feature blog tracking board. Any PRs not already tracked should be added, assigned to a comms team member and any further outreach must be conducted via the blog PR (not the KEP issue).
 
 **NOT EVERY KEP NEEDS A BLOG**. Work with the KEP owners, Release Lead, and SIG Docs Blog team (though #sig-docs-blog slack channel) to make sure all KEPs that opt-in really need a blog written. If a feature is small, or new in Alpha it may not be ready for a blog. You should also encourage important features to sign up to write a blog. Try to limit the number of blogs to 15 or fewer.
 
@@ -192,7 +192,7 @@ These combine well: a schedule can run Stable first and then Beta, while still g
 
 Publishing every feature blog at the same time of day also helps readers and makes the schedule easier to keep straight.
 
-> Note that blog PRs in k/website are dated, and automation will publish future-dated entries. This enables a PR process decoupled from blog publication date. Once a blog has passed the review process and its after the release day, the PR can be merged and will be published on the date on the blog. 
+> Note that blog PRs in k/website are dated, and automation will publish future-dated entries. This enables a PR process decoupled from blog publication date. Once a blog has passed the review process and it's after the release day, the PR can be merged and will be published on the date on the blog. 
 
 **Communicate the planned publish date to SIG Docs**. Notify the following Slack channels: `#sig-docs-blog`, `#sig-docs` about the schedule. The communications team will assist in coordinating and publishing the feature blogs on schedule.
 
@@ -202,17 +202,17 @@ Please note that the release team will support the blog publication after the re
 
 Also see the docs for [pull requests review process](https://kubernetes.io/docs/contribute/review/reviewing-prs/) and [reviewing a pull request](https://kubernetes.io/docs/contribute/review/for-approvers/#reviewing-a-pr).
 
-**Work closely with the [SIG Docs Blogs](https://github.com/kubernetes/community/tree/master/sig-docs/blog-subproject) team.** These are the folks responsible for editorial reviews (and sometimes tech reviews) of Kubernetes blogs. The Comms lead should plan to regularly share updates on blog status and review timelines with the blog reviewers via `#sig-docs-blogs` and during sig-docs meetings.  
+**Work closely with the [SIG Docs Blogs](https://github.com/kubernetes/community/tree/master/sig-docs/blog-subproject) team.** These are the folks responsible for editorial reviews (and sometimes tech reviews) of Kubernetes blogs. The Comms lead should plan to regularly share updates on blog status and review timelines with the blog reviewers via `#sig-docs-blog` and during sig-docs meetings.  
 
 Each blog should pass 2 official reviews, an editorial review and tech review. Anyone is open to do an "informal" review on any blog and leave suggestions. As part of the comms team, it's encouraged (but not required) to help reviews blogs for both editorial and technical correctness, if you have time. 
 
 An official review comes from someone with [permission to add the lgtm label](https://kubernetes.io/docs/contribute/review/for-approvers/#prow-commands-for-reviewing) to a pull request.
-* **Tech reviews** usually come from the sponsoring SIG. If you dont see a tech review on the blog, reach out to the author to make sure the PR has been flagged for review. You can also reach out in the SIG slack channel to ask for help with tech reviews. 
+* **Tech reviews** usually come from the sponsoring SIG. If you don't see a tech review on the blog, reach out to the author to make sure the PR has been flagged for review. You can also reach out in the SIG slack channel to ask for help with tech reviews. 
 * **Editorial reviews** usually come from blog reviewers or SIG Docs reviewers. They make sure that the blog is readable and adheres to the [style guide](https://kubernetes.io/docs/contribute/style/style-guide/). You can also reach out to the SIG Docs [PR wrangler](https://kubernetes.io/docs/contribute/participate/pr-wranglers/), for help getting reviews or approvals on PRs. See the [PR wrangler schedule](https://github.com/kubernetes/website/wiki/PR-Wranglers) for more details.
 
 Once a blog has the `lgtm` label added, an [approver] can add the `approve` label to get the PR merged. Note that reviews can still happen on blogs with a `lgtm` label.
 
-Aim to have all blogs reviewed and approved (merged) by release day. But note that its common for some blog reviews to continue past the release day.
+Aim to have all blogs reviewed and approved (merged) by release day. But note that it's common for some blog reviews to continue past the release day.
 
 #### Process to publish opt-in feature blogs
 
@@ -286,7 +286,7 @@ See this file for some [tips and tricks](/release-team/role-handbooks/communicat
 
 The Release Communications team is **NOT** responsible for social posting. [SIG Contributor Experience](https://github.com/kubernetes/community/tree/master/sig-contributor-experience) (SIG Contribex) manages the official Kubernetes social accounts and is responsible for all posts to those accounts. SIG Contribex has created automation around blog posts, so once a blog is published to the Kubernetes website, social posts are created and posted according to SIG Contribex's automation schedule. 
 
-If the Communications team and Release Lead determine a feature or other release communication needs a more detailed communications or calls to action, reach out to with SIG Contributor Experience Comms Subproject for help making posts use the `@contributor-comms` tag in the `#sig-contribex-comms` Slack channel. 
+If the Communications team and Release Lead determine a feature or other release communication needs a more detailed communications or calls to action, reach out to SIG Contributor Experience Comms Subproject for help making posts use the `@contributor-comms` tag in the `#sig-contribex-comms` Slack channel. 
 
 ## Release Milestone Activities
 
