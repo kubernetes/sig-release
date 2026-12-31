@@ -29,17 +29,13 @@ aliases:
     - fsmunoz # Release Team Subproject Lead
     - katcosgrove # Release Team Subproject Lead
   release-team-lead:
-    - sreeram-venkitesh # v1.38
-  release-team-lead-shadows:
-    - adilGhaffarDev # v1.38
-    - aibarbetta # v1.38
-    - Prajyot-Parab # v1.38
-    - rayandas # v1.38
+    - aibarbetta # v1.39
+  release-team-lead-shadows: []
   communications-subteam-approvers:
-    - RinkiyaKeDad # v1.38
+    - sayanchowdhury # v1.39
   docs-subteam-approvers:
-    - Caesarsage # v1.38
+    - AnshumanTripathi # v1.39
   enhancements-subteam-approvers:
-    - tico88612 # v1.38
+    - lasomethingsomething # v1.39
   release-signal-subteam-approvers:
-    - kei01234kei # v1.38
+    - TatianaSelezneva # v1.39
